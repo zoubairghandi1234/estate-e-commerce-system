@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Client — Aperçu | MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Client Sidebar -->
+    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Menu Client">
+          <a href="../05-client-apercu/ClientApercu.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Aperçu</span>
+          </a>
+          <a href="../06-client-favoris/ClientFavoris.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span>Mes favoris</span>
+          </a>
+          <a href="../07-client-demandes/ClientDemandes.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+            <span>Mes demandes</span>
+          </a>
+          <a href="../07-client-demandes/ClientDemandes.html#visites" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span>Demandes de visite</span>
+          </a>
+          <a href="../05-client-apercu/ClientApercu.html#recents" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span>Consultés récemment</span>
+          </a>
+          <a href="../07-client-demandes/ClientDemandes.html#profil" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span>Mon profil</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-6 border-t border-on-primary/15 flex flex-col gap-2">
+        <a href="../02-recherche-biens/RechercheBiens.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          <span>Explorer les biens</span>
+        </a>
+        <a href="../04-authentification/Authentification.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-sm text-on-surface">Espace Client</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="../02-recherche-biens/RechercheBiens.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search</span>
+            <span>Nouvelle recherche</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN1HA8o1CC5sQsGQxmqaWXVNxeU2ubxZQymsJrlt_Px63ehdGy8u-uOsDgus79qlZ4otwlLEAKe5kS-ywJvcIcchWDVOPOFxLTsFSyExut43rkc74Jgq__682rGLDrmbhGIAqqL3YGjyBQ8mxHHAmV1npNaQh4N_3qrMeQEPb243ZCOJ94-5XHDMugUgyATrF4gYnCcT46f-noU_F8fFHyESBR_hfIqV100ifNjZ7_wYGePdi_VzI-09PV4OQ" alt="Salma Bennani" class="w-9 h-9 rounded-full object-cover">
+            <div class="hidden sm:block">
+              <p class="font-label text-label-md text-on-surface">Salma Bennani</p>
+              <p class="font-body text-label-md text-on-surface-variant">Client • Casablanca</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- Welcome Banner -->
+        <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Bonjour, Salma</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Retrouvez vos biens sauvegardés, l&#39;état de vos demandes et vos prochaines visites.</p>
+          </div>
+          <a href="../06-client-favoris/ClientFavoris.html" class="px-4 py-2 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-primary-container">Voir mes favoris</a>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Biens sauvegardés</span>
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">favorite</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">8</p>
+            <span class="font-label text-label-md text-on-surface-variant">Casablanca &amp; Rabat</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Demandes actives</span>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">mail</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+            <span class="font-label text-label-md text-on-success-container">2 réponses reçues</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Visites planifiées</span>
+              <span class="material-symbols-outlined text-success" aria-hidden="true">event_available</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">2</p>
+            <span class="font-label text-label-md text-on-surface-variant">Prochaine : Jeudi 11h00</span>
+          </article>
+        </section>
+
+        <!-- Upcoming Visits -->
+        <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Visites à venir</h2>
+          <div class="divide-y divide-outline-variant">
+            <div class="py-3 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement Racine" class="w-16 h-12 rounded object-cover">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Appartement haut standing — Racine</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Propriétaire : Karim El Mansouri • Casablanca</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">Jeu 03 Déc • 11:00</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir le bien</a>
+              </div>
+            </div>
+            <div class="py-3 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgYH9bZwNfh8n-E1ENdMata63d28V_rXQ-_6bCemWgn0rNJXfOU01eB3cC-0HNfahQbzsp63NjKFH8O-DxaSBpZqvmIEwRSK0TSS_4P-7axEYNJp4qNaE5Q9OMvswtIt-MGXTFOuQx-JMbMDMnbWA55OGd83etNoyhfK6dCtqBbqjTJZSkoKZ-NEkCfLi3Aqim0UtHLJaPzT3JnyuT0DZqpiov1rDVJlHCaPeQJBIJZVKyurFeKXcO4Vs" alt="Villa Souissi" class="w-16 h-12 rounded object-cover">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Villa contemporaine — Souissi</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Propriétaire : Youssef Berrada • Rabat</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">Sam 05 Déc • 15:30</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir le bien</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recently Viewed -->
+        <section id="recents" class="flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Consultés récemment</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="../03-detail-bien/DetailBien.html" class="bg-surface border border-outline-variant rounded-md overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4z3hfHP81NgtIYxjRgHe-c6jH1gy-a6yf6dtTgtiHCZw2UlDMUR4nockXomd6hJypVJ754pRDd5ZDlaoU32714yitZEEjCGOyRxZZDvIXDj6gISPeEK7PSPm66PisJy00YixYN07tmox_YQYd-Ma5eO7WO0vlRBqaZyVrA97G5MAlv9Ap2fT0tNsDibQKN38Si0AYJW4DdRERnRYPm1zduyzRE11tkYsQn_Hvwu0hjhFxeyikbXiSjkz7Dig" alt="Riad Marrakech" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <p class="font-title text-title-md text-on-surface">Riad d&#39;exception — Médina</p>
+                <p class="font-body text-body-md text-on-surface-variant">Marrakech</p>
+                <p class="font-headline text-title-md text-primary mt-2 tabular-nums">4 800 000 MAD</p>
+              </div>
+            </a>
+            <a href="../03-detail-bien/DetailBien.html" class="bg-surface border border-outline-variant rounded-md overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Penthouse Tanger" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <p class="font-title text-title-md text-on-surface">Penthouse vue détroit</p>
+                <p class="font-body text-body-md text-on-surface-variant">Tanger, Malabata</p>
+                <p class="font-headline text-title-md text-primary mt-2 tabular-nums">3 200 000 MAD</p>
+              </div>
+            </a>
+            <a href="../03-detail-bien/DetailBien.html" class="bg-surface border border-outline-variant rounded-md overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement Racine" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <p class="font-title text-title-md text-on-surface">Appartement Racine 145 m²</p>
+                <p class="font-body text-body-md text-on-surface-variant">Casablanca</p>
+                <p class="font-headline text-title-md text-primary mt-2 tabular-nums">2 450 000 MAD</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

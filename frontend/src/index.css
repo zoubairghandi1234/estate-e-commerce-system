@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background font-body text-on-background antialiased;
+  }
+  ::selection {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .field-input {
+    @apply w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted-text transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:bg-surface-container-low disabled:text-on-surface-variant;
+  }
+  .field-label {
+    @apply font-label text-label-md text-on-surface;
+  }
+  .field-error {
+    @apply font-body text-label-md text-error;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-primary px-4 py-2.5 font-label text-label-lg text-on-primary transition-opacity duration-state-change hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-secondary px-4 py-2.5 font-label text-label-lg text-on-secondary transition-opacity duration-state-change hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface px-4 py-2.5 font-label text-label-lg text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+  .card {
+    @apply rounded-md border border-outline-variant bg-surface shadow-sm;
+  }
+  .table-head-cell {
+    @apply whitespace-nowrap px-4 py-3 text-left font-label text-label-md uppercase tracking-normal text-on-surface-variant;
+  }
+  .table-cell {
+    @apply px-4 py-4 align-middle font-body text-body-md text-on-surface-variant;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

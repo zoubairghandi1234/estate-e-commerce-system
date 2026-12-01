@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAROC IMMO — Trouvez votre prochain chez-vous au Maroc</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-primary tracking-tight" data-design-text-token="headline-sm">MAROC <span class="text-on-secondary-container">IMMO</span></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
+          <a href="../02-recherche-biens/RechercheBiens.html?type=achat" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors">Acheter</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?type=location" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors">Louer</a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors">Déposer une annonce</a>
+          <a href="../06-client-favoris/ClientFavoris.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container" aria-hidden="true">favorite</span>
+            <span>Favoris</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center border border-outline-variant rounded overflow-hidden">
+            <button type="button" onclick="setLang(this)" class="lang-btn px-2.5 py-1 font-label text-label-md bg-primary text-on-primary">FR</button>
+            <button type="button" onclick="setLang(this)" class="lang-btn px-2.5 py-1 font-label text-label-md bg-surface text-on-surface-variant hover:bg-surface-container-low">AR</button>
+            <button type="button" onclick="setLang(this)" class="lang-btn px-2.5 py-1 font-label text-label-md bg-surface text-on-surface-variant hover:bg-surface-container-low">EN</button>
+          </div>
+          <a href="../04-authentification/Authentification.html" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+            <span data-design-text-token="label-lg">Se connecter</span>
+          </a>
+          <a href="../04-authentification/Authentification.html?tab=register" class="inline-flex items-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors">
+            <span data-design-text-token="label-lg">Créer un compte</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative bg-primary overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK9TNxs2-HeHnKIbRBZGiqskmbpkPBXtHW4XL_hPC7e6kaZlRsAylEat57FN78vGuFIr250tRHbXynNjqsCF0dxP3FfXKG3-tCzhxijgjlD63nMN6lVxuUauu4F9RmZ5Y6Z-8ihQr7QkUeW_J8Oc7byjPBHWoXU6Lp0538ukzNdttrFkEr5gF-yxirc4XJyS6qJu8_lpMxVIXWf46GlvwQgiTxZM9hJQVtUYSn_bdvtBmit1cZqckuytpqxTje" alt="Villa moderne marocaine à Casablanca" class="absolute inset-0 w-full h-full object-cover opacity-55">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/70 to-primary/50"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 flex flex-col gap-8">
+          <div class="max-w-3xl flex flex-col gap-4">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span>Portail Immobilier N°1 au Maroc</span>
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+              Trouvez votre prochain chez-vous au Maroc
+            </h1>
+            <p class="font-body text-body-lg text-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+              Achetez, louez ou découvrez les meilleures opportunités immobilières au Maroc. Des annonces vérifiées à Casablanca, Rabat, Marrakech, Tanger et Agadir.
+            </p>
+          </div>
+
+          <!-- Hero Search Bar -->
+          <form action="../02-recherche-biens/RechercheBiens.html" class="bg-surface rounded-lg p-4 sm:p-6 shadow-xl border border-outline-variant">
+            <div class="flex items-center gap-2 mb-4 border-b border-outline-variant pb-3">
+              <button type="button" onclick="selectTx(this, &#39;achat&#39;)" class="tx-tab px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg">Achat</button>
+              <button type="button" onclick="selectTx(this, &#39;location&#39;)" class="tx-tab px-4 py-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg">Location</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Type de bien</span>
+                <select class="rounded border border-outline bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option>Tous les biens</option>
+                  <option>Appartement</option>
+                  <option>Villa</option>
+                  <option>Maison / Riad</option>
+                  <option>Terrain</option>
+                  <option>Local commercial</option>
+                  <option>Bureau</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Ville ou quartier</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">location_on</span>
+                  <input type="text" placeholder="Casablanca, Guéliz, Souissi..." class="w-full rounded border border-outline bg-surface pl-10 pr-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                </div>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Prix min (MAD)</span>
+                <input type="number" placeholder="Ex. 800 000" class="rounded border border-outline bg-surface px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Prix max (MAD)</span>
+                <input type="number" placeholder="Ex. 3 500 000" class="rounded border border-outline bg-surface px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+              </label>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95 transition-opacity h-11">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Rechercher</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Featured Properties -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface">Biens en vedette</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Sélection de propriétés d&#39;exception vérifiées par nos experts.</p>
+          </div>
+          <a href="../02-recherche-biens/RechercheBiens.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+            <span>Voir toutes les annonces</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1 -->
+          <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement haut standing à Racine, Casablanca" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                <span>Vérifié</span>
+              </span>
+              <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+              </button>
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-secondary-container uppercase tracking-wider">Appartement • Achat</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">REF-CAS-104</span>
+              </div>
+              <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary transition-colors">Appartement lumineux avec terrasse — Racine</a>
+              <p class="font-body text-body-md text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                <span>Casablanca, Racine</span>
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-headline text-headline-sm text-primary tabular-nums">2 450 000 MAD</span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 ch • 2 sdb • 145 m²</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4z3hfHP81NgtIYxjRgHe-c6jH1gy-a6yf6dtTgtiHCZw2UlDMUR4nockXomd6hJypVJ754pRDd5ZDlaoU32714yitZEEjCGOyRxZZDvIXDj6gISPeEK7PSPm66PisJy00YixYN07tmox_YQYd-Ma5eO7WO0vlRBqaZyVrA97G5MAlv9Ap2fT0tNsDibQKN38Si0AYJW4DdRERnRYPm1zduyzRE11tkYsQn_Hvwu0hjhFxeyikbXiSjkz7Dig" alt="Riad rénové à Marrakech Médina" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md">
+                <span>Coup de cœur</span>
+              </span>
+              <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+              </button>
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-secondary-container uppercase tracking-wider">Riad • Achat</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">REF-MAR-218</span>
+              </div>
+              <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary transition-colors">Riad d&#39;exception avec bassin zellige</a>
+              <p class="font-body text-body-md text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                <span>Marrakech, Médina — Riad Zitoun</span>
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-headline text-headline-sm text-primary tabular-nums">4 800 000 MAD</span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums">5 ch • 5 sdb • 280 m²</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgYH9bZwNfh8n-E1ENdMata63d28V_rXQ-_6bCemWgn0rNJXfOU01eB3cC-0HNfahQbzsp63NjKFH8O-DxaSBpZqvmIEwRSK0TSS_4P-7axEYNJp4qNaE5Q9OMvswtIt-MGXTFOuQx-JMbMDMnbWA55OGd83etNoyhfK6dCtqBbqjTJZSkoKZ-NEkCfLi3Aqim0UtHLJaPzT3JnyuT0DZqpiov1rDVJlHCaPeQJBIJZVKyurFeKXcO4Vs" alt="Villa contemporaine à Souissi, Rabat" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                <span>Vérifié</span>
+              </span>
+              <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+              </button>
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-secondary-container uppercase tracking-wider">Villa • Location</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">REF-RAB-089</span>
+              </div>
+              <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary transition-colors">Villa contemporaine avec jardin et piscine</a>
+              <p class="font-body text-body-md text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                <span>Rabat, Souissi</span>
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-headline text-headline-sm text-primary tabular-nums">38 000 MAD <span class="font-body text-label-md text-on-surface-variant">/ mois</span></span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums">4 ch • 4 sdb • 420 m²</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Latest Sale & Rent Split -->
+      <section class="bg-surface border-y border-outline-variant py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- For Sale -->
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">À vendre récemment</h2>
+              <a href="../02-recherche-biens/RechercheBiens.html?type=achat" class="font-label text-label-lg text-primary hover:underline">Tout voir</a>
+            </div>
+            <div class="flex flex-col gap-4">
+              <a href="../03-detail-bien/DetailBien.html" class="flex gap-4 p-3 rounded-md border border-outline-variant bg-background hover:bg-surface transition-colors">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Penthouse vue mer Tanger" class="w-28 h-24 rounded object-cover shrink-0">
+                <div class="flex flex-col justify-between flex-1">
+                  <div>
+                    <span class="font-label text-label-md text-on-secondary-container">Tanger, Malabata</span>
+                    <h3 class="font-title text-title-md text-on-surface">Penthouse terrasse vue détroit</h3>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">3 200 000 MAD</span>
+                    <span class="font-body text-label-md text-on-surface-variant tabular-nums">190 m² • 3 ch</span>
+                  </div>
+                </div>
+              </a>
+              <a href="../03-detail-bien/DetailBien.html" class="flex gap-4 p-3 rounded-md border border-outline-variant bg-background hover:bg-surface transition-colors">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJT80LG1N0qHKmKqr2gIHpIZbZ9Szd9D00DXjLBIQQ0xaLjWtYYbd_61JuLMwfHXcUX6DyWk9TgpABkHUfVXZBT8FM097OKyAU0EQkbKuupO8ln5iOyk5-dxWaI03JcWQ87dzNFjs3LsfOebJe7oOd6jyB-ZrhJh1GcqQHTUbA0Ly7vBdYMrqzbOTYOBa2Lj8myR5iQcKIHINw9UtguGNr7F74p2kijcNBcMhIN3r7tEDXYzYML27kT-guQCY1WvU" alt="Plateau bureau CFC Casablanca" class="w-28 h-24 rounded object-cover shrink-0">
+                <div class="flex flex-col justify-between flex-1">
+                  <div>
+                    <span class="font-label text-label-md text-on-secondary-container">Casablanca, CFC</span>
+                    <h3 class="font-title text-title-md text-on-surface">Plateau bureau standing livré</h3>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">2 850 000 MAD</span>
+                    <span class="font-body text-label-md text-on-surface-variant tabular-nums">160 m² • Parking</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- For Rent -->
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">À louer récemment</h2>
+              <a href="../02-recherche-biens/RechercheBiens.html?type=location" class="font-label text-label-lg text-primary hover:underline">Tout voir</a>
+            </div>
+            <div class="flex flex-col gap-4">
+              <a href="../03-detail-bien/DetailBien.html" class="flex gap-4 p-3 rounded-md border border-outline-variant bg-background hover:bg-surface transition-colors">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement meublé Agdal Rabat" class="w-28 h-24 rounded object-cover shrink-0">
+                <div class="flex flex-col justify-between flex-1">
+                  <div>
+                    <span class="font-label text-label-md text-on-secondary-container">Rabat, Agdal</span>
+                    <h3 class="font-title text-title-md text-on-surface">Appartement meublé neuf — 2 chambres</h3>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">12 500 MAD / mois</span>
+                    <span class="font-body text-label-md text-on-surface-variant tabular-nums">110 m² • Meublé</span>
+                  </div>
+                </div>
+              </a>
+              <a href="../03-detail-bien/DetailBien.html" class="flex gap-4 p-3 rounded-md border border-outline-variant bg-background hover:bg-surface transition-colors">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4z3hfHP81NgtIYxjRgHe-c6jH1gy-a6yf6dtTgtiHCZw2UlDMUR4nockXomd6hJypVJ754pRDd5ZDlaoU32714yitZEEjCGOyRxZZDvIXDj6gISPeEK7PSPm66PisJy00YixYN07tmox_YQYd-Ma5eO7WO0vlRBqaZyVrA97G5MAlv9Ap2fT0tNsDibQKN38Si0AYJW4DdRERnRYPm1zduyzRE11tkYsQn_Hvwu0hjhFxeyikbXiSjkz7Dig" alt="Villa Guéliz Marrakech" class="w-28 h-24 rounded object-cover shrink-0">
+                <div class="flex flex-col justify-between flex-1">
+                  <div>
+                    <span class="font-label text-label-md text-on-secondary-container">Marrakech, Guéliz</span>
+                    <h3 class="font-title text-title-md text-on-surface">Duplex de standing avec terrasse</h3>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">16 000 MAD / mois</span>
+                    <span class="font-body text-label-md text-on-surface-variant tabular-nums">155 m² • Piscine</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Cities -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="mb-8">
+          <h2 class="font-headline text-headline-lg text-on-surface">Villes populaires</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Explorez le marché immobilier dans les principales métropoles du Royaume.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Casablanca" class="group relative rounded-md overflow-hidden aspect-[4/3] bg-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqGBs5ArAD7VSVWRlaQpng5aMzSyz48Hcgqe-qpdJciHIQVW_UJvTemZls9c-YV0zAbUbxdIYC9JmeAfGZVk-kyHG3Jn0hFiQe9p0wrngBwrCgKXmjt2mkMYzpiL8mo-DSH4bgLMAWDuZKt3zbnd0zTt-PhuwPYKWVw6TsqnsDcTxmSKCUYnC4IMxk37vRvDiFPzxKEhCWrX_Wt_FCQ5Yzcq3HpvuDPiNJTdrBlTRhbqfzIbqzVmMF" alt="Casablanca" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-on-primary">
+              <h3 class="font-headline text-headline-sm">Casablanca</h3>
+              <p class="font-body text-label-md text-primary-container tabular-nums">4 280 annonces</p>
+            </div>
+          </a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Rabat" class="group relative rounded-md overflow-hidden aspect-[4/3] bg-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTZEnclWZfYFJrJJZJ_SJNO4dZXvVrnL9sk0GjSJiCIgSJgO2YSMveyrHabwjLyn6I0suXsPRdxDFAgh3jvvkIdwwnBRtNu7y7xLGHYMSielrE3wSW375f65bLi18xORs9smfdbTTjtk0JHDjt3SxTR2PGfNJXa5NQGBFUFYHT1gqkXu3lQwYQySYont7R3y-3LisLzn_oAPfHjfq7MvHlZtg9pAbQ9bYBshghS0Q6raq_Ug" alt="Rabat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-on-primary">
+              <h3 class="font-headline text-headline-sm">Rabat</h3>
+              <p class="font-body text-label-md text-primary-container tabular-nums">2 140 annonces</p>
+            </div>
+          </a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Marrakech" class="group relative rounded-md overflow-hidden aspect-[4/3] bg-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqlCOHumH6DGJfGdCMK-yqaHGI2lDrH7rcyFM6j698fxKFnVgTVl3MNOrGgtXjGqrqiddd6o7T730WHE8_o9crFxlQjt5OTnG66zTDCoa7kdpO5YeZYTZF_QHeZ-rbAm7g8Q9v_1sCIdbhaE-VGImb_zqFT0EjfRsAuC3p6k7hcLrx_OHwN5qPgA5TUnlrNab0n3nGUTPdMLATiKR0FenFkCiCpojGDEENdvQTC0bnWkT2Xa3x6zQ" alt="Marrakech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-on-primary">
+              <h3 class="font-headline text-headline-sm">Marrakech</h3>
+              <p class="font-body text-label-md text-primary-container tabular-nums">1 890 annonces</p>
+            </div>
+          </a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Tanger" class="group relative rounded-md overflow-hidden aspect-[4/3] bg-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiZltOGcb3SQKiULXKrTleX720FAQgrcWZbC00NsfSTraoW97-vJgRa4KLMRpcd9d2BV-HE3j3M8bVj5Prfz4qlRFjWSDNzXgdXI_en_j_X7maBZD7-0weycuCikuruKcyHdw5Cxyruz7l1qZbcYHq3r3AwhSyY5TWtCGEPWrKu_6DklgPNZLRksykY6JQu0Ri6-e7cM_3M6CrDTUXJxQkvt8M7w7uQKvlkOydvqMZaMeIbQ" alt="Tanger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-on-primary">
+              <h3 class="font-headline text-headline-sm">Tanger</h3>
+              <p class="font-body text-label-md text-primary-container tabular-nums">1 520 annonces</p>
+            </div>
+          </a>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="font-label text-label-md text-on-surface-variant">Également disponibles :</span>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Agadir" class="px-3 py-1 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Agadir (940)</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Fes" class="px-3 py-1 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Fès (780)</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Meknes" class="px-3 py-1 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Meknès (410)</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?city=Mohammedia" class="px-3 py-1 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Mohammedia (620)</a>
+        </div>
+      </section>
+
+      <!-- Categories & Why MAROC IMMO -->
+      <section class="bg-surface border-t border-outline-variant py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-12">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface mb-6">Catégories de biens</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">apartment</span>
+                <span class="font-label text-label-lg text-on-surface">Appartements</span>
+              </a>
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">villa</span>
+                <span class="font-label text-label-lg text-on-surface">Villas</span>
+              </a>
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">house</span>
+                <span class="font-label text-label-lg text-on-surface">Maisons &amp; Riads</span>
+              </a>
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">landscape</span>
+                <span class="font-label text-label-lg text-on-surface">Terrains</span>
+              </a>
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">storefront</span>
+                <span class="font-label text-label-lg text-on-surface">Commerces</span>
+              </a>
+              <a href="../02-recherche-biens/RechercheBiens.html" class="p-4 rounded-md border border-outline-variant bg-background hover:border-primary flex flex-col items-center gap-2 text-center transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">corporate_fare</span>
+                <span class="font-label text-label-lg text-on-surface">Bureaux</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Publish CTA Banner -->
+          <div class="rounded-lg bg-primary text-on-primary p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-2xl flex flex-col gap-2">
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Propriétaires &amp; Promoteurs</span>
+              <h2 class="font-headline text-headline-lg text-on-primary">Vous souhaitez vendre ou louer votre bien ?</h2>
+              <p class="font-body text-body-md text-primary-container">Publiez votre annonce en quelques minutes. Chaque bien est vérifié par notre équipe avant mise en ligne pour garantir des contacts qualifiés.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined" aria-hidden="true">add_home</span>
+                <span>Déposer une annonce</span>
+              </a>
+              <a href="../08-proprietaire-apercu/ProprietaireApercu.html" class="inline-flex items-center gap-2 px-5 py-3 rounded border border-primary-container text-on-primary font-label text-label-lg hover:bg-surface/10 transition-colors">
+                <span>Espace Propriétaire</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+          <p class="font-body text-body-md text-primary-container">La référence immobilière moderne au Maroc : achat, location et gestion de biens vérifiés.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-secondary">Navigation</h3>
+          <a href="../02-recherche-biens/RechercheBiens.html?type=achat" class="font-body text-body-md text-primary-container hover:text-on-primary">Acheter un bien</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?type=location" class="font-body text-body-md text-primary-container hover:text-on-primary">Louer un bien</a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-body text-body-md text-primary-container hover:text-on-primary">Déposer une annonce</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-secondary">Espaces Utilisateurs</h3>
+          <a href="../05-client-apercu/ClientApercu.html" class="font-body text-body-md text-primary-container hover:text-on-primary">Espace Client</a>
+          <a href="../08-proprietaire-apercu/ProprietaireApercu.html" class="font-body text-body-md text-primary-container hover:text-on-primary">Espace Propriétaire</a>
+          <a href="../12-admin-apercu/AdminApercu.html" class="font-body text-body-md text-primary-container hover:text-on-primary">Administration</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-secondary">Contact</h3>
+          <p class="font-body text-body-md text-primary-container">Boulevard d&#39;Anfa, Casablanca</p>
+          <p class="font-body text-body-md text-primary-container tabular-nums">+212 5 22 48 90 00</p>
+          <p class="font-body text-body-md text-primary-container">contact@marocimmo.ma</p>
+        </div>
+      </div>
+      <div class="border-t border-on-primary/15 py-4 text-center font-body text-label-md text-primary-container">
+        © 2026 MAROC IMMO. Tous droits réservés.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function selectTx(btn, type) {
+      document.querySelectorAll('.tx-tab').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+    function setLang(btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+  </script>
+
+
+</body></html>

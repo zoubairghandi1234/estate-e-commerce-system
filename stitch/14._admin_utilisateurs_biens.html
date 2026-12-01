@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Utilisateurs &amp; Biens | MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Sidebar -->
+    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">ADMIN</span></span>
+        </a>
+        <nav class="flex flex-col gap-1" aria-label="Menu Administration">
+          <a href="../12-admin-apercu/AdminApercu.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="../13-admin-validation/AdminValidation.html" class="flex items-center justify-between px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span><span>Validation annonces</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-md tabular-nums">14</span>
+          </a>
+          <a href="#biens" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
+            <span>Tous les biens</span>
+          </a>
+          <a href="#utilisateurs" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span>Utilisateurs</span>
+          </a>
+          <a href="#categories" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+            <span>Catégories &amp; Villes</span>
+          </a>
+          <a href="#signalements" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+            <span>Signalements</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-6 border-t border-on-primary/15 flex flex-col gap-2">
+        <a href="../04-authentification/Authentification.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-sm text-on-surface">Gestion Globale — Utilisateurs &amp; Biens</h1>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-primary font-label text-label-md flex items-center justify-center">NT</div>
+          <div class="hidden sm:block">
+            <p class="font-label text-label-md text-on-surface">Nadia Tazi</p>
+            <p class="font-body text-label-md text-on-surface-variant">Super Admin</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- User Management Table -->
+        <section id="utilisateurs" class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Gestion des utilisateurs</h2>
+            <input type="search" placeholder="Rechercher un utilisateur..." class="rounded border border-outline px-3 py-1.5 font-body text-body-md">
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Utilisateur</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Email</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Rôle</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Annonces</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Statut</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Karim El Mansouri</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">karim.mansouri@immo.ma</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-md">Propriétaire</span></td>
+                  <td class="px-5 py-4 font-body text-body-md tabular-nums">12</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Actif</span></td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <button type="button" class="font-label text-label-md text-primary hover:underline">Modifier rôle</button>
+                    <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Suspendre</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Salma Bennani</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">salma.bennani@email.ma</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">Client</span></td>
+                  <td class="px-5 py-4 font-body text-body-md tabular-nums">0</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Actif</span></td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <button type="button" class="font-label text-label-md text-primary hover:underline">Voir</button>
+                    <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Suspendre</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Global Properties Table -->
+        <section id="biens" class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Tous les biens de la plateforme</h2>
+            <div class="flex items-center gap-2">
+              <select class="rounded border border-outline px-3 py-1.5 font-body text-body-md">
+                <option>Tous les statuts</option>
+                <option>Publiée</option>
+                <option>En attente</option>
+                <option>Vendu / Loué</option>
+                <option>Suspendue</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Référence &amp; Bien</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Ville</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Prix</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Statut</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <span class="font-mono text-mono-sm text-on-surface-variant block">REF-CAS-104</span>
+                    <span class="font-title text-title-md text-on-surface">Appartement Racine 145 m²</span>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Casablanca</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">2 450 000 MAD</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Publiée</span></td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Dépublier</button>
+                    <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Supprimer</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <span class="font-mono text-mono-sm text-on-surface-variant block">REF-MAR-218</span>
+                    <span class="font-title text-title-md text-on-surface">Riad d&#39;exception Médina</span>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Marrakech</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">4 800 000 MAD</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Vendu</span></td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <button type="button" class="font-label text-label-md text-primary hover:underline">Archiver</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail du Bien — MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-primary tracking-tight">MAROC <span class="text-on-secondary-container">IMMO</span></span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
+          <a href="../02-recherche-biens/RechercheBiens.html?type=achat" class="font-label text-label-lg text-on-surface hover:text-primary">Acheter</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?type=location" class="font-label text-label-lg text-on-surface hover:text-primary">Louer</a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-lg text-on-surface hover:text-primary">Déposer une annonce</a>
+          <a href="../06-client-favoris/ClientFavoris.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container" aria-hidden="true">favorite</span>
+            <span>Favoris</span>
+          </a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="../04-authentification/Authentification.html" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-primary-container">Se connecter</a>
+          <a href="../04-authentification/Authentification.html?tab=register" class="inline-flex items-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Créer un compte</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8">
+      <!-- Breadcrumb & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="../02-recherche-biens/RechercheBiens.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Retour aux résultats</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">favorite</span>
+            <span>Sauvegarder</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface font-label text-label-md text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            <span>Partager</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Photo Gallery -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 aspect-[16/10] rounded-md overflow-hidden bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Salon principal appartement Racine Casablanca" class="w-full h-full object-cover">
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="aspect-[16/9] lg:aspect-auto lg:h-full rounded-md overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Terrasse ensoleillée" class="w-full h-full object-cover">
+          </div>
+          <div class="relative aspect-[16/9] lg:aspect-auto lg:h-full rounded-md overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK9TNxs2-HeHnKIbRBZGiqskmbpkPBXtHW4XL_hPC7e6kaZlRsAylEat57FN78vGuFIr250tRHbXynNjqsCF0dxP3FfXKG3-tCzhxijgjlD63nMN6lVxuUauu4F9RmZ5Y6Z-8ihQr7QkUeW_J8Oc7byjPBHWoXU6Lp0538ukzNdttrFkEr5gF-yxirc4XJyS6qJu8_lpMxVIXWf46GlvwQgiTxZM9hJQVtUYSn_bdvtBmit1cZqckuytpqxTje" alt="Vue extérieure résidence" class="w-full h-full object-cover">
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded bg-primary/90 text-on-primary font-label text-label-md">12 photos</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content + Contact Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-2 flex flex-col gap-8">
+          <!-- Title & Price -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Appartement • Achat</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span>Annonce vérifiée</span>
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Réf : REF-CAS-1042</span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4">
+              <div>
+                <h1 class="font-headline text-headline-lg text-on-surface">Appartement haut standing avec grande terrasse</h1>
+                <p class="font-body text-body-lg text-on-surface-variant flex items-center gap-1.5 mt-1">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+                  <span>Boulevard Massira Al Khadra, Racine — Casablanca</span>
+                </p>
+              </div>
+              <div class="text-left lg:text-right">
+                <p class="font-headline text-headline-lg text-primary tabular-nums">2 450 000 MAD</p>
+                <p class="font-body text-label-md text-on-surface-variant">Titre foncier disponible • 16 896 MAD / m²</p>
+              </div>
+            </div>
+
+            <!-- Key Characteristics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">straighten</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface-variant">Surface</p>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">145 m²</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">bed</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface-variant">Chambres</p>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">3 chambres</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">bathtub</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface-variant">Salles de bain</p>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">2 salles de bain</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">layers</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface-variant">Étage</p>
+                  <p class="font-title text-title-md text-on-surface tabular-nums">4e / 6 étages</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Description -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Description du bien</h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Situé au cœur du quartier prisé de Racine à Casablanca, cet appartement traversant de 145 m² offre des prestations européennes soignées : double salon lumineux avec parquet chêne massif, cuisine équipée Bosch, suite parentale avec dressing et salle de bain en marbre, ainsi qu&#39;une terrasse plein sud sans vis-à-vis.
+            </p>
+          </section>
+
+          <!-- Amenities -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">Équipements et commodités</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>Ascenseur</span></div>
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>2 places de parking</span></div>
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>Terrasse 22 m²</span></div>
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>Climatisation centralisée</span></div>
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>Concierge 24/7</span></div>
+              <div class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span><span>Double vitrage</span></div>
+            </div>
+          </section>
+
+          <!-- Map Location -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">Localisation</h2>
+            <div class="h-56 rounded-md bg-primary-container border border-outline-variant flex flex-col items-center justify-center gap-2 text-primary">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">map</span>
+              <span class="font-title text-title-md">Quartier Racine, Casablanca</span>
+              <span class="font-body text-body-md text-on-surface-variant">À 4 min du Parc de la Ligue Arabe</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Contact Panel -->
+        <aside class="lg:col-span-1 bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-5 sticky top-24 shadow-sm">
+          <div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCH2jkd0sYhvZVhKB9UgJZrgVxD3NW1egV6YfMEP_-tOs0t14pbLkMURC6LxcegqgNT0b2tg28VbtjhOwQgxHyIPikI0uiK7YD9Ft005b8BHO_UmhCi4aA7vbFQ7e7gMnpZs89F4dnrTljFsQD_vR3CPatLZfwepMlRtOPDtl7cBykuDVi7lKKJt0Nmmu5v-6Fzw0atNqdOT2ddaFPNARsW3JHwPCk-DmGBrogmLF-anOrGwStldBGwrZhCgQ" alt="Karim El Mansouri" class="w-12 h-12 rounded-full object-cover">
+            <div>
+              <p class="font-title text-title-md text-on-surface">Karim El Mansouri</p>
+              <p class="font-body text-label-md text-on-surface-variant">Propriétaire vérifié • Membre depuis 2023</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="revealPhone(this)" class="w-full py-2.5 px-4 rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center gap-2 hover:opacity-90">
+            <span class="material-symbols-outlined" aria-hidden="true">call</span>
+            <span id="phone-label">Afficher le numéro</span>
+          </button>
+
+          <form class="flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-on-surface">Contacter le propriétaire</h3>
+            <input type="text" placeholder="Votre nom complet" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">
+            <input type="email" placeholder="Votre email" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">
+            <input type="tel" placeholder="+212 6 XX XX XX XX" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md tabular-nums">
+            <textarea rows="3" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">Bonjour, je suis intéressé(e) par votre appartement à Racine (REF-CAS-1042). Est-il toujours disponible ?</textarea>
+            <button type="button" onclick="alert(&#39;Votre message a été envoyé au propriétaire !&#39;)" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Envoyer un message</button>
+            <button type="button" class="w-full py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95">Demander une visite</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="bg-primary text-on-primary border-t border-outline-variant mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-headline text-headline-sm">MAROC <span class="text-secondary">IMMO</span></span>
+        <span class="font-body text-label-md text-primary-container">© 2026 MAROC IMMO — Tous droits réservés.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function revealPhone(btn) {
+      document.getElementById('phone-label').textContent = '+212 6 61 42 89 10';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recherche de Biens — MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-primary tracking-tight">MAROC <span class="text-on-secondary-container">IMMO</span></span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
+          <a href="../02-recherche-biens/RechercheBiens.html?type=achat" class="font-label text-label-lg text-primary border-b-2 border-secondary pb-0.5">Acheter</a>
+          <a href="../02-recherche-biens/RechercheBiens.html?type=location" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors">Louer</a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors">Déposer une annonce</a>
+          <a href="../06-client-favoris/ClientFavoris.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container" aria-hidden="true">favorite</span>
+            <span>Favoris</span>
+          </a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="../04-authentification/Authentification.html" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-primary-container transition-colors">Se connecter</a>
+          <a href="../04-authentification/Authentification.html?tab=register" class="inline-flex items-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors">Créer un compte</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+        <!-- Filter Sidebar -->
+        <aside class="lg:col-span-1 bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-sm text-on-surface">Filtres</h2>
+            <button type="reset" class="font-label text-label-md text-primary hover:underline">Réinitialiser</button>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface-variant">Transaction</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md">Achat</button>
+              <button type="button" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-surface-container-low">Location</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Ville</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+              <option>Toutes les villes</option>
+              <option selected>Casablanca</option>
+              <option>Rabat</option>
+              <option>Marrakech</option>
+              <option>Tanger</option>
+              <option>Agadir</option>
+              <option>Fès</option>
+              <option>Meknès</option>
+              <option>Mohammedia</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Quartier</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+              <option>Tous les quartiers</option>
+              <option>Anfa / Racine</option>
+              <option>Maarif</option>
+              <option>Casablanca Finance City</option>
+              <option>Ain Diab</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Catégorie</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+              <option>Tous les types</option>
+              <option>Appartement</option>
+              <option>Villa</option>
+              <option>Maison / Riad</option>
+              <option>Terrain</option>
+              <option>Local commercial</option>
+              <option>Bureau</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Budget (MAD)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" placeholder="Min" value="900000" class="rounded border border-outline bg-surface px-2.5 py-2 font-body text-body-md tabular-nums">
+              <input type="number" placeholder="Max" value="5000000" class="rounded border border-outline bg-surface px-2.5 py-2 font-body text-body-md tabular-nums">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Chambres</span>
+              <select class="rounded border border-outline bg-surface px-2.5 py-2 font-body text-body-md">
+                <option>Indifférent</option>
+                <option>1+</option>
+                <option selected>2+</option>
+                <option>3+</option>
+                <option>4+</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Salles de bain</span>
+              <select class="rounded border border-outline bg-surface px-2.5 py-2 font-body text-body-md">
+                <option>Indifférent</option>
+                <option>1+</option>
+                <option>2+</option>
+                <option>3+</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Surface min (m²)</span>
+            <input type="number" placeholder="Ex. 100 m²" value="100" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md tabular-nums">
+          </div>
+
+          <div class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant">
+            <span class="font-label text-label-md text-on-surface-variant">Équipements</span>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span>Meublé</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+              <span>Parking / Garage</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+              <span>Ascenseur</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span>Terrasse</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span>Jardin</span>
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span>Piscine</span>
+            </label>
+          </div>
+
+          <button type="button" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Appliquer les filtres</button>
+        </aside>
+
+        <!-- Results Area -->
+        <section class="lg:col-span-3 flex flex-col gap-6">
+          <div class="bg-surface border border-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Biens immobiliers à Casablanca</h1>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums">148 annonces vérifiées disponibles</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <select aria-label="Trier les résultats" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+                <option>Plus récentes</option>
+                <option>Prix croissant</option>
+                <option>Prix décroissant</option>
+                <option>Surface décroissante</option>
+              </select>
+              <div class="flex items-center border border-outline-variant rounded overflow-hidden">
+                <button type="button" onclick="setView(&#39;grid&#39;)" id="btn-grid" aria-label="Vue grille" class="p-2 bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                </button>
+                <button type="button" onclick="setView(&#39;list&#39;)" id="btn-list" aria-label="Vue liste" class="p-2 bg-surface text-on-surface-variant hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Cards Grid -->
+          <div id="results-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Property 1 -->
+            <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement Racine" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span>Annonce vérifiée</span>
+                </span>
+                <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1">
+                <span class="font-label text-label-md text-on-secondary-container uppercase">Appartement • Achat</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary">Appartement haut standing avec terrasse</a>
+                <p class="font-body text-body-md text-on-surface-variant">Casablanca, Racine</p>
+                <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">2 450 000 MAD</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 ch • 2 sdb • 145 m²</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 2 -->
+            <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK9TNxs2-HeHnKIbRBZGiqskmbpkPBXtHW4XL_hPC7e6kaZlRsAylEat57FN78vGuFIr250tRHbXynNjqsCF0dxP3FfXKG3-tCzhxijgjlD63nMN6lVxuUauu4F9RmZ5Y6Z-8ihQr7QkUeW_J8Oc7byjPBHWoXU6Lp0538ukzNdttrFkEr5gF-yxirc4XJyS6qJu8_lpMxVIXWf46GlvwQgiTxZM9hJQVtUYSn_bdvtBmit1cZqckuytpqxTje" alt="Villa Anfa" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span>Annonce vérifiée</span>
+                </span>
+                <button type="button" aria-label="Retirer des favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1">
+                <span class="font-label text-label-md text-on-secondary-container uppercase">Villa • Achat</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary">Villa d&#39;architecte piscine à débordement</a>
+                <p class="font-body text-body-md text-on-surface-variant">Casablanca, Anfa Supérieur</p>
+                <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">9 800 000 MAD</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">5 ch • 5 sdb • 650 m²</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 3 -->
+            <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJT80LG1N0qHKmKqr2gIHpIZbZ9Szd9D00DXjLBIQQ0xaLjWtYYbd_61JuLMwfHXcUX6DyWk9TgpABkHUfVXZBT8FM097OKyAU0EQkbKuupO8ln5iOyk5-dxWaI03JcWQ87dzNFjs3LsfOebJe7oOd6jyB-ZrhJh1GcqQHTUbA0Ly7vBdYMrqzbOTYOBa2Lj8myR5iQcKIHINw9UtguGNr7F74p2kijcNBcMhIN3r7tEDXYzYML27kT-guQCY1WvU" alt="Bureau CFC" class="w-full h-full object-cover">
+                <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1">
+                <span class="font-label text-label-md text-on-secondary-container uppercase">Bureau • Location</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary">Plateau de bureau vitré — Tour CFC</a>
+                <p class="font-body text-body-md text-on-surface-variant">Casablanca, Finance City</p>
+                <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">28 000 MAD <span class="font-body text-label-md text-on-surface-variant">/ mois</span></span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">0 ch • 2 sdb • 185 m²</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 4 -->
+            <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Penthouse Ain Diab" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span>Annonce vérifiée</span>
+                </span>
+                <button type="button" aria-label="Ajouter aux favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 text-on-surface hover:text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1">
+                <span class="font-label text-label-md text-on-secondary-container uppercase">Appartement • Location</span>
+                <a href="../03-detail-bien/DetailBien.html" class="font-title text-title-lg text-on-surface hover:text-primary">Penthouse vue océan — Corniche</a>
+                <p class="font-body text-body-md text-on-surface-variant">Casablanca, Ain Diab</p>
+                <div class="mt-auto pt-3 border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">22 000 MAD <span class="font-body text-label-md text-on-surface-variant">/ mois</span></span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 ch • 3 sdb • 210 m²</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="flex items-center justify-between bg-surface border border-outline-variant rounded-md px-5 py-3.5" aria-label="Pagination">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums">Affichage 1–4 sur 148 résultats</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface-variant font-label text-label-md hover:bg-surface-container-low">Précédent</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md tabular-nums hover:bg-surface-container-low">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md tabular-nums hover:bg-surface-container-low">3</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low">Suivant</button>
+            </div>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary border-t border-outline-variant mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-headline text-headline-sm">MAROC <span class="text-secondary">IMMO</span></span>
+        <span class="font-body text-label-md text-primary-container">© 2026 MAROC IMMO — Tous droits réservés.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setView(mode) {
+      const container = document.getElementById('results-container');
+      const btnGrid = document.getElementById('btn-grid');
+      const btnList = document.getElementById('btn-list');
+      if (mode === 'list') {
+        container.classList.remove('md:grid-cols-2');
+        btnList.classList.add('bg-primary', 'text-on-primary');
+        btnList.classList.remove('bg-surface', 'text-on-surface-variant');
+        btnGrid.classList.remove('bg-primary', 'text-on-primary');
+        btnGrid.classList.add('bg-surface', 'text-on-surface-variant');
+      } else {
+        container.classList.add('md:grid-cols-2');
+        btnGrid.classList.add('bg-primary', 'text-on-primary');
+        btnGrid.classList.remove('bg-surface', 'text-on-surface-variant');
+        btnList.classList.remove('bg-primary', 'text-on-primary');
+        btnList.classList.add('bg-surface', 'text-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

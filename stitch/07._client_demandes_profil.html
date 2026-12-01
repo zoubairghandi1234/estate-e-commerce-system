@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Client — Mes Demandes &amp; Profil | MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Client Sidebar -->
+    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+        </a>
+        <nav class="flex flex-col gap-1" aria-label="Menu Client">
+          <a href="../05-client-apercu/ClientApercu.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Aperçu</span>
+          </a>
+          <a href="../06-client-favoris/ClientFavoris.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span>Mes favoris</span>
+          </a>
+          <a href="../07-client-demandes/ClientDemandes.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+            <span>Mes demandes</span>
+          </a>
+          <a href="../07-client-demandes/ClientDemandes.html#visites" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span>Demandes de visite</span>
+          </a>
+          <a href="../05-client-apercu/ClientApercu.html#recents" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span>Consultés récemment</span>
+          </a>
+          <a href="#profil" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span>Mon profil</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-6 border-t border-on-primary/15 flex flex-col gap-2">
+        <a href="../02-recherche-biens/RechercheBiens.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          <span>Explorer les biens</span>
+        </a>
+        <a href="../04-authentification/Authentification.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-sm text-on-surface">Mes Demandes &amp; Profil</h1>
+        <div class="flex items-center gap-4">
+          <a href="../02-recherche-biens/RechercheBiens.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search</span>
+            <span>Nouvelle recherche</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN1HA8o1CC5sQsGQxmqaWXVNxeU2ubxZQymsJrlt_Px63ehdGy8u-uOsDgus79qlZ4otwlLEAKe5kS-ywJvcIcchWDVOPOFxLTsFSyExut43rkc74Jgq__682rGLDrmbhGIAqqL3YGjyBQ8mxHHAmV1npNaQh4N_3qrMeQEPb243ZCOJ94-5XHDMugUgyATrF4gYnCcT46f-noU_F8fFHyESBR_hfIqV100ifNjZ7_wYGePdi_VzI-09PV4OQ" alt="Salma Bennani" class="w-9 h-9 rounded-full object-cover">
+            <div class="hidden sm:block">
+              <p class="font-label text-label-md text-on-surface">Salma Bennani</p>
+              <p class="font-body text-label-md text-on-surface-variant">Client • Casablanca</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- Inquiries Table -->
+        <section class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Mes demandes envoyées</h2>
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums">4 demandes</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Bien</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Propriétaire</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Date</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Message</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Statut</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Appartement Racine 145 m²</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Karim El Mansouri</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">28 nov. 2026</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Disponible pour une visite jeudi ?</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Répondue</span></td>
+                  <td class="px-5 py-4 text-right"><a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir</a></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Villa Souissi — Rabat</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Youssef Berrada</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">26 nov. 2026</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Conditions de location longue durée</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Vue</span></td>
+                  <td class="px-5 py-4 text-right"><a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir</a></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Penthouse Malabata — Tanger</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Amine Chraibi</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">25 nov. 2026</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Demande de dossier technique</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Envoyée</span></td>
+                  <td class="px-5 py-4 text-right"><a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir</a></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Riad Médina — Marrakech</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Nadia Benjelloun</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">18 nov. 2026</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Merci pour les informations</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md">Clôturée</span></td>
+                  <td class="px-5 py-4 text-right"><a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Client Profile -->
+        <section id="profil" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Mon profil client</h2>
+            <span class="font-label text-label-md text-on-success-container">Compte vérifié</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Nom complet</span>
+              <input type="text" value="Salma Bennani" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Adresse email</span>
+              <input type="email" value="salma.bennani@email.ma" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Téléphone</span>
+              <input type="tel" value="+212 6 62 18 45 90" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface-variant">Ville préférée</span>
+              <select class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+                <option selected>Casablanca</option>
+                <option>Rabat</option>
+                <option>Marrakech</option>
+                <option>Tanger</option>
+                <option>Agadir</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Enregistrer les modifications</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

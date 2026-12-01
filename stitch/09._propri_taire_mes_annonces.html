@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Propriétaire — Mes Annonces | MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Owner Sidebar -->
+    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+        </a>
+        <nav class="flex flex-col gap-1" aria-label="Menu Propriétaire">
+          <a href="../08-proprietaire-apercu/ProprietaireApercu.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Aperçu</span>
+          </a>
+          <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home_work</span>
+            <span>Mes annonces</span>
+          </a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_home</span>
+            <span>Ajouter un bien</span>
+          </a>
+          <a href="#pending-section" class="flex items-center justify-between px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">pending_actions</span><span>En attente</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-md tabular-nums">2</span>
+          </a>
+          <a href="#rejected-section" class="flex items-center justify-between px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">report</span><span>Rejetées</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-md tabular-nums">1</span>
+          </a>
+          <a href="../11-proprietaire-demandes/ProprietaireDemandes.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span>Demandes clients</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-6 border-t border-on-primary/15 flex flex-col gap-2">
+        <a href="../04-authentification/Authentification.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-sm text-on-surface">Mes Annonces Immobilières</h1>
+        <div class="flex items-center gap-4">
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-95">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span>Ajouter un bien</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCH2jkd0sYhvZVhKB9UgJZrgVxD3NW1egV6YfMEP_-tOs0t14pbLkMURC6LxcegqgNT0b2tg28VbtjhOwQgxHyIPikI0uiK7YD9Ft005b8BHO_UmhCi4aA7vbFQ7e7gMnpZs89F4dnrTljFsQD_vR3CPatLZfwepMlRtOPDtl7cBykuDVi7lKKJt0Nmmu5v-6Fzw0atNqdOT2ddaFPNARsW3JHwPCk-DmGBrogmLF-anOrGwStldBGwrZhCgQ" alt="Karim El Mansouri" class="w-9 h-9 rounded-full object-cover">
+            <div class="hidden sm:block">
+              <p class="font-label text-label-md text-on-surface">Karim El Mansouri</p>
+              <p class="font-body text-label-md text-on-surface-variant">Propriétaire vérifié</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-8">
+        <!-- Workflow Explanation Banner -->
+        <div class="bg-primary-container border border-outline-variant rounded-md p-4 flex items-center gap-3 text-on-primary-container">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">info</span>
+          <p class="font-body text-body-md">Cycle de publication : <strong>Brouillon → En attente de validation → Approuvée → Publiée</strong>. Toute nouvelle annonce nécessite l&#39;approbation d&#39;un administrateur avant d&#39;être visible publiquement.</p>
+        </div>
+
+        <!-- Properties Management Table -->
+        <section class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Toutes mes annonces</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Toutes (6)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Publiées (2)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">En attente (1)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Rejetées (1)</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Bien</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Transaction</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Ville</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Prix</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Statut</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase">Soumise le</th>
+                  <th class="px-5 py-3 font-label text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Appartement Racine" class="w-12 h-10 rounded object-cover">
+                      <span class="font-title text-title-md text-on-surface">Appartement Racine 145 m²</span>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Achat</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Casablanca</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">2 450 000 MAD</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Publiée</span></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">12 nov. 2026</td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <a href="../03-detail-bien/DetailBien.html" class="font-label text-label-md text-primary hover:underline">Voir</a>
+                    <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Marquer vendu</button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgYH9bZwNfh8n-E1ENdMata63d28V_rXQ-_6bCemWgn0rNJXfOU01eB3cC-0HNfahQbzsp63NjKFH8O-DxaSBpZqvmIEwRSK0TSS_4P-7axEYNJp4qNaE5Q9OMvswtIt-MGXTFOuQx-JMbMDMnbWA55OGd83etNoyhfK6dCtqBbqjTJZSkoKZ-NEkCfLi3Aqim0UtHLJaPzT3JnyuT0DZqpiov1rDVJlHCaPeQJBIJZVKyurFeKXcO4Vs" alt="Villa Souissi" class="w-12 h-10 rounded object-cover">
+                      <span class="font-title text-title-md text-on-surface">Villa contemporaine Souissi</span>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Location</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Rabat</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">38 000 MAD/mois</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">En attente</span></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">29 nov. 2026</td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-md text-primary hover:underline">Modifier</a>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Penthouse Tanger" class="w-12 h-10 rounded object-cover">
+                      <span class="font-title text-title-md text-on-surface">Penthouse Malabata</span>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Achat</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Tanger</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">3 200 000 MAD</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md">Rejetée</span></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant tabular-nums">24 nov. 2026</td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-md text-primary hover:underline">Corriger &amp; Resoumettre</a>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJT80LG1N0qHKmKqr2gIHpIZbZ9Szd9D00DXjLBIQQ0xaLjWtYYbd_61JuLMwfHXcUX6DyWk9TgpABkHUfVXZBT8FM097OKyAU0EQkbKuupO8ln5iOyk5-dxWaI03JcWQ87dzNFjs3LsfOebJe7oOd6jyB-ZrhJh1GcqQHTUbA0Ly7vBdYMrqzbOTYOBa2Lj8myR5iQcKIHINw9UtguGNr7F74p2kijcNBcMhIN3r7tEDXYzYML27kT-guQCY1WvU" alt="Bureau CFC" class="w-12 h-10 rounded object-cover">
+                      <span class="font-title text-title-md text-on-surface">Plateau bureau CFC</span>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Location</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Casablanca</td>
+                  <td class="px-5 py-4 font-label text-label-lg text-on-surface tabular-nums">28 000 MAD/mois</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Brouillon</span></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">—</td>
+                  <td class="px-5 py-4 text-right space-x-2">
+                    <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="font-label text-label-md text-primary hover:underline">Continuer</a>
+                    <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Supprimer</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Rejected Listing Detail Card -->
+        <section id="rejected-section" class="bg-surface border border-error/40 rounded-md p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md">Annonce rejetée — Action requise</span>
+              <h2 class="font-headline text-headline-sm text-on-surface mt-2">Penthouse Malabata — Tanger</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="px-4 py-2 rounded border border-outline text-primary font-label text-label-md hover:bg-primary-container">Modifier l&#39;annonce</a>
+              <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95">Resoumettre pour validation</button>
+            </div>
+          </div>
+          <div class="bg-error-container/50 rounded p-4">
+            <p class="font-label text-label-md text-on-error-container">Motif du rejet par l&#39;administrateur :</p>
+            <p class="font-body text-body-md text-on-surface mt-1">Veuillez ajouter au moins 4 photos intérieures nettes (salon, cuisine, chambres) et préciser le numéro d&#39;étage exact dans les caractéristiques.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentification — MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Architectural Showcase -->
+    <div class="hidden lg:flex relative bg-primary flex-col justify-between p-12 text-on-primary overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4z3hfHP81NgtIYxjRgHe-c6jH1gy-a6yf6dtTgtiHCZw2UlDMUR4nockXomd6hJypVJ754pRDd5ZDlaoU32714yitZEEjCGOyRxZZDvIXDj6gISPeEK7PSPm66PisJy00YixYN07tmox_YQYd-Ma5eO7WO0vlRBqaZyVrA97G5MAlv9Ap2fT0tNsDibQKN38Si0AYJW4DdRERnRYPm1zduyzRE11tkYsQn_Hvwu0hjhFxeyikbXiSjkz7Dig" alt="Architecture marocaine MAROC IMMO" class="absolute inset-0 w-full h-full object-cover opacity-45">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/50"></div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+        </a>
+      </div>
+      <div class="relative z-10 max-w-md flex flex-col gap-4">
+        <h2 class="font-headline text-headline-lg text-on-primary">L&#39;immobilier marocain en toute confiance.</h2>
+        <p class="font-body text-body-lg text-primary-container">Sauvegardez vos biens favoris, suivez vos demandes de visite ou gérez la publication de vos propriétés depuis un espace dédié.</p>
+      </div>
+    </div>
+
+    <!-- Right Auth Card -->
+    <div class="flex items-center justify-center p-6 sm:p-12">
+      <div class="w-full max-w-md bg-surface border border-outline-variant rounded-lg p-8 shadow-sm flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showAuth(&#39;login&#39;)" id="tab-login" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Connexion</button>
+            <button type="button" onclick="showAuth(&#39;register&#39;)" id="tab-register" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md">Créer un compte</button>
+            <button type="button" onclick="showAuth(&#39;forgot&#39;)" id="tab-forgot" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md">Mot de passe</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="panel-login" class="flex flex-col gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Bienvenue sur MAROC IMMO</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Connectez-vous pour accéder à votre tableau de bord.</p>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Adresse email</span>
+            <input type="email" placeholder="salma.bennani@email.ma" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Mot de passe</span>
+            <input type="password" value="••••••••••" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+          </label>
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary">
+              <span>Se souvenir de moi</span>
+            </label>
+            <button type="button" onclick="showAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary hover:underline">Mot de passe oublié ?</button>
+          </div>
+          <a href="../05-client-apercu/ClientApercu.html" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg text-center hover:opacity-95">Se connecter</a>
+        </form>
+
+        <!-- Register Form -->
+        <form id="panel-register" class="hidden flex-col gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Créer un compte</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Choisissez votre profil pour commencer.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="p-3 rounded border-2 border-primary bg-primary-container/40 cursor-pointer flex items-start gap-2">
+              <input type="radio" name="role" checked class="mt-1 text-primary">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Je cherche un bien</p>
+                <p class="font-body text-label-md text-on-surface-variant">Client / Acheteur</p>
+              </div>
+            </label>
+            <label class="p-3 rounded border border-outline bg-surface cursor-pointer flex items-start gap-2">
+              <input type="radio" name="role" class="mt-1 text-primary">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Je publie des biens</p>
+                <p class="font-body text-label-md text-on-surface-variant">Propriétaire</p>
+              </div>
+            </label>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Nom complet</span>
+            <input type="text" placeholder="Karim El Mansouri" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Email</span>
+            <input type="email" placeholder="karim@email.ma" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Mot de passe</span>
+            <input type="password" placeholder="Minimum 8 caractères" class="rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md">
+          </label>
+          <a href="../08-proprietaire-apercu/ProprietaireApercu.html" class="w-full py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg text-center hover:opacity-95">Créer mon compte</a>
+        </form>
+
+        <!-- Forgot / Reset Password -->
+        <form id="panel-forgot" class="hidden flex-col gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Réinitialiser le mot de passe</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Saisissez votre email pour recevoir un lien sécurisé.</p>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Email du compte</span>
+            <input type="email" placeholder="votre@email.ma" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Nouveau mot de passe (après lien)</span>
+            <input type="password" placeholder="••••••••" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+          </label>
+          <button type="button" onclick="showAuth(&#39;login&#39;)" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Envoyer le lien de réinitialisation</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showAuth(name) {
+      ['login', 'register', 'forgot'].forEach(k => {
+        document.getElementById('panel-' + k).classList.add('hidden');
+        document.getElementById('panel-' + k).classList.remove('flex');
+        const t = document.getElementById('tab-' + k);
+        t.classList.remove('bg-primary', 'text-on-primary');
+        t.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      document.getElementById('panel-' + name).classList.remove('hidden');
+      document.getElementById('panel-' + name).classList.add('flex');
+      const active = document.getElementById('tab-' + name);
+      active.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      active.classList.add('bg-primary', 'text-on-primary');
+    }
+  </script>
+
+
+</body></html>

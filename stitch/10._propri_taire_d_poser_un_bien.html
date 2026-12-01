@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Propriétaire — Déposer un Bien | MAROC IMMO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#C89B55',
+        'on-secondary': '#281800',
+        'secondary-container': '#FFEEDB',
+        'on-secondary-container': '#442C00',
+        'background': '#F7F8FA',
+        'on-background': '#202938',
+        'surface': '#FFFFFF',
+        'on-surface': '#202938',
+        'surface-container-low': '#F7F8FA',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E0E2EB',
+        'on-surface-variant': '#545F72',
+        'muted-text': '#788397',
+        'outline': '#C4C6CE',
+        'outline-variant': '#E0E2EB',
+        'success': '#168A5B',
+        'on-success': '#0B0B0B',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#E69A24',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEEDD',
+        'on-warning-container': '#2A1800',
+        'error': '#D64545',
+        'on-error': '#0A0A0A',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Owner Sidebar -->
+    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../01-accueil/Accueil.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-primary">MAROC <span class="text-secondary">IMMO</span></span>
+        </a>
+        <nav class="flex flex-col gap-1" aria-label="Menu Propriétaire">
+          <a href="../08-proprietaire-apercu/ProprietaireApercu.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Aperçu</span>
+          </a>
+          <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home_work</span>
+            <span>Mes annonces</span>
+          </a>
+          <a href="../10-proprietaire-ajouter-bien/ProprietaireAjouterBien.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_home</span>
+            <span>Ajouter un bien</span>
+          </a>
+          <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html?filter=pending" class="flex items-center justify-between px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">pending_actions</span><span>En attente</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-md tabular-nums">2</span>
+          </a>
+          <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html?filter=rejected" class="flex items-center justify-between px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">report</span><span>Rejetées</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-md tabular-nums">1</span>
+          </a>
+          <a href="../11-proprietaire-demandes/ProprietaireDemandes.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span>Demandes clients</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-6 border-t border-on-primary/15 flex flex-col gap-2">
+        <a href="../04-authentification/Authentification.html" class="flex items-center gap-3 px-3.5 py-2 rounded text-primary-container hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-6 h-16 flex items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-sm text-on-surface">Publier une nouvelle annonce</h1>
+        <div class="flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCH2jkd0sYhvZVhKB9UgJZrgVxD3NW1egV6YfMEP_-tOs0t14pbLkMURC6LxcegqgNT0b2tg28VbtjhOwQgxHyIPikI0uiK7YD9Ft005b8BHO_UmhCi4aA7vbFQ7e7gMnpZs89F4dnrTljFsQD_vR3CPatLZfwepMlRtOPDtl7cBykuDVi7lKKJt0Nmmu5v-6Fzw0atNqdOT2ddaFPNARsW3JHwPCk-DmGBrogmLF-anOrGwStldBGwrZhCgQ" alt="Karim El Mansouri" class="w-9 h-9 rounded-full object-cover">
+          <div class="hidden sm:block">
+            <p class="font-label text-label-md text-on-surface">Karim El Mansouri</p>
+            <p class="font-body text-label-md text-on-surface-variant">Propriétaire vérifié</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <!-- 7-Step Stepper -->
+        <nav class="bg-surface border border-outline-variant rounded-md p-4 overflow-x-auto" aria-label="Étapes de publication">
+          <ol class="flex items-center justify-between gap-2 min-w-max">
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center tabular-nums">1</span><span class="font-label text-label-md text-primary">Infos</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">2</span><span class="font-label text-label-md text-on-surface-variant">Lieu</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">3</span><span class="font-label text-label-md text-on-surface-variant">Détails</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">4</span><span class="font-label text-label-md text-on-surface-variant">Atouts</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">5</span><span class="font-label text-label-md text-on-surface-variant">Photos</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">6</span><span class="font-label text-label-md text-on-surface-variant">Contact</span></li>
+            <li class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center tabular-nums">7</span><span class="font-label text-label-md text-on-surface-variant">Aperçu</span></li>
+          </ol>
+        </nav>
+
+        <!-- Multi-Step Form Card -->
+        <div id="wizard-card" class="bg-surface border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
+          <!-- Step 1: Basic Info -->
+          <section class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-on-surface">1. Informations de base &amp; Localisation</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5 md:col-span-2">
+                <span class="font-label text-label-md text-on-surface">Titre de l&#39;annonce</span>
+                <input type="text" value="Appartement lumineux avec terrasse — Racine" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Type de transaction</span>
+                <select class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+                  <option selected>Achat</option>
+                  <option>Location</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Catégorie de bien</span>
+                <select class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+                  <option selected>Appartement</option>
+                  <option>Villa</option>
+                  <option>Maison / Riad</option>
+                  <option>Terrain</option>
+                  <option>Local commercial</option>
+                  <option>Bureau</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Ville</span>
+                <select class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+                  <option selected>Casablanca</option>
+                  <option>Rabat</option>
+                  <option>Marrakech</option>
+                  <option>Tanger</option>
+                  <option>Agadir</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Quartier</span>
+                <input type="text" value="Racine" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5 md:col-span-2">
+                <span class="font-label text-label-md text-on-surface">Description détaillée</span>
+                <textarea rows="3" class="rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md">Appartement traversant de 145 m² au 4e étage, double salon avec parquet, 3 chambres, cuisine équipée et terrasse plein sud.</textarea>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3 & 4: Details & Features -->
+          <section class="pt-6 border-t border-outline-variant flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">2. Caractéristiques &amp; Équipements</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">Prix (MAD)</span>
+                <input type="number" value="2450000" class="rounded border border-outline px-3 py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">Surface (m²)</span>
+                <input type="number" value="145" class="rounded border border-outline px-3 py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">Chambres</span>
+                <input type="number" value="3" class="rounded border border-outline px-3 py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-on-surface-variant">Salles de bain</span>
+                <input type="number" value="2" class="rounded border border-outline px-3 py-2 font-body text-body-md tabular-nums">
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" class="rounded text-primary"> Meublé</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" checked class="rounded text-primary"> Parking</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" checked class="rounded text-primary"> Ascenseur</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" checked class="rounded text-primary"> Terrasse</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" class="rounded text-primary"> Jardin</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" class="rounded text-primary"> Piscine</label>
+              <label class="flex items-center gap-2 font-body text-body-md"><input type="checkbox" checked class="rounded text-primary"> Climatisation</label>
+            </div>
+          </section>
+
+          <!-- Step 5: Photos Upload -->
+          <section class="pt-6 border-t border-outline-variant flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">3. Photos du bien</h2>
+            <div class="border-2 border-dashed border-outline rounded-md p-6 text-center bg-surface-container-low">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">cloud_upload</span>
+              <p class="font-title text-title-md text-on-surface mt-2">Glissez vos photos ici ou cliquez pour importer</p>
+              <p class="font-body text-body-md text-on-surface-variant">Format JPG ou PNG • Sélectionnez la photo de couverture</p>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="relative rounded overflow-hidden border-2 border-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ntJOGmD4r8PmhvrTJ5OhaxgaxRPORZNztW7S9eMDKEsFUpiX-0uvptmImvt0U-MHMfcOOIfYA9-vdSJhVtZPWVtpLoRdt_3bmYm7cPNit-vCDeqXnRY-B3v3O8kImGooeghp_ZhIC6R996GldqcMiGMn8EmU-revhkLH8B2MyydwfZoB8qc7zNipaW7Rg1_9d9t_52LbAM-WQF0l1cnbrnH7kTEqzKeJUm_wv1wSV4w9qCkMUAm03V_05rU" alt="Photo couverture" class="w-full h-24 object-cover">
+                <span class="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-secondary text-on-secondary font-label text-label-md">Couverture</span>
+              </div>
+              <div class="rounded overflow-hidden border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF912OapkvQy2SmarKrzMcZBdMozCsMj35cNceIjAhm79GsZqxrqnSREWKyCiche2Z9HANKCR9LPUd4A1xNROxYeJK-1AkGT4wy_isj5_lRe0c4_vHBjHBvfJv8N1JJsx_fpq_AM3bsdkW7JslG9MfNuWvDIIwnexj_W_uuQE-Jhfgywk6dhjY1H_7LI8fBFKlrXVuX9rj5WkBTkLCPwcrN0fQOFv-8qQiukrb9hbcIlyDwghWzXW74Y19tuXpKQ" alt="Terrasse" class="w-full h-24 object-cover">
+              </div>
+              <div class="rounded overflow-hidden border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK9TNxs2-HeHnKIbRBZGiqskmbpkPBXtHW4XL_hPC7e6kaZlRsAylEat57FN78vGuFIr250tRHbXynNjqsCF0dxP3FfXKG3-tCzhxijgjlD63nMN6lVxuUauu4F9RmZ5Y6Z-8ihQr7QkUeW_J8Oc7byjPBHWoXU6Lp0538ukzNdttrFkEr5gF-yxirc4XJyS6qJu8_lpMxVIXWf46GlvwQgiTxZM9hJQVtUYSn_bdvtBmit1cZqckuytpqxTje" alt="Résidence" class="w-full h-24 object-cover">
+              </div>
+            </div>
+          </section>
+
+          <!-- Submit Actions -->
+          <div class="pt-6 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html" class="px-5 py-2.5 rounded border border-outline bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low">Enregistrer en brouillon</a>
+            <button type="button" onclick="submitListing()" class="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Soumettre pour validation</button>
+          </div>
+        </div>
+
+        <!-- Success Confirmation State (Hidden until submitted) -->
+        <div id="success-card" class="hidden bg-surface border border-success/40 rounded-md p-8 text-center flex-col items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface">Votre annonce a été envoyée pour validation.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-md">
+            Conformément à notre charte qualité, votre bien sera visible publiquement sur MAROC IMMO uniquement après vérification et approbation par un administrateur.
+          </p>
+          <a href="../09-proprietaire-annonces/ProprietaireAnnonces.html" class="mt-2 px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Voir mes annonces</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function submitListing() {
+      document.getElementById('wizard-card').classList.add('hidden');
+      const s = document.getElementById('success-card');
+      s.classList.remove('hidden');
+      s.classList.add('flex');
+    }
+  </script>
+
+
+</body></html>
