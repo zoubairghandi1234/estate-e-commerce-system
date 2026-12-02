@@ -1,66 +1,42 @@
-import { getDb, saveDb, withDelay } from './db';
-
-const today = () => new Date().toISOString().slice(0, 10);
+import api from './api';
 
 export const inquiryService = {
-  async getForClient(clientId) {
-    const items = getDb()
-      .inquiries.filter((inquiry) => inquiry.clientId === clientId)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    return withDelay(items);
+  async getForClient() {
+    const { data } = await api.get('/inquiries');
+    return data;
   },
 
-  async getForOwner(ownerId) {
-    const items = getDb()
-      .inquiries.filter((inquiry) => inquiry.ownerId === ownerId)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    return withDelay(items);
+  async getForOwner() {
+    const { data } = await api.get('/inquiries');
+    return data;
   },
 
   async getAll() {
-    const items = [...getDb().inquiries].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    return withDelay(items);
+    const { data } = await api.get('/inquiries');
+    return data;
   },
 
   async create(payload) {
-    const db = getDb();
-    const inquiry = {
-      id: `i-${Date.now()}`,
-      status: 'sent',
-      createdAt: today(),
-      reply: null,
-      repliedAt: null,
-      ...payload,
-    };
-    db.inquiries.unshift(inquiry);
-    saveDb(db);
-    return withDelay(inquiry);
+    const { data } = await api.post('/inquiries', {
+      propertyId: payload.propertyId,
+      subject: payload.subject,
+      message: payload.message,
+    });
+    return data;
   },
 
   async reply(id, message) {
-    const db = getDb();
-    const inquiry = db.inquiries.find((item) => item.id === id);
-    if (!inquiry) throw new Error('Demande introuvable');
-    inquiry.status = 'replied';
-    inquiry.reply = message;
-    inquiry.repliedAt = today();
-    saveDb(db);
-    return withDelay(inquiry);
+    const { data } = await api.post(`/inquiries/${id}/reply`, { message });
+    return data;
   },
 
   async setStatus(id, status) {
-    const db = getDb();
-    const inquiry = db.inquiries.find((item) => item.id === id);
-    if (!inquiry) throw new Error('Demande introuvable');
-    inquiry.status = status;
-    saveDb(db);
-    return withDelay(inquiry);
+    const { data } = await api.put(`/inquiries/${id}/status`, { status });
+    return data;
   },
 
   async remove(id) {
-    const db = getDb();
-    db.inquiries = db.inquiries.filter((item) => item.id !== id);
-    saveDb(db);
-    return withDelay({ id });
+    const { data } = await api.put(`/inquiries/${id}/status`, { status: 'closed' });
+    return { id, ...data };
   },
 };

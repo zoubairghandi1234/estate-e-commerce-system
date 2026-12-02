@@ -1,14 +1,4 @@
-import { getDb, saveDb, clone, withDelay, updateDb } from './db';
-
-const CITY_PREFIX = {
-  casablanca: 'CAS',
-  rabat: 'RAB',
-  marrakech: 'MAR',
-  tanger: 'TAN',
-  agadir: 'AGA',
-  fes: 'FES',
-  mohammedia: 'MOH',
-};
+import api from './api';
 
 const PUBLIC_STATUSES = ['published'];
 
@@ -22,6 +12,10 @@ function byRecent(a, b) {
   return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
 }
 
+/**
+ * Client-side filtering kept for the existing search page. The backend exposes
+ * the same filters through GET /properties and remains the source of truth.
+ */
 export function filterProperties(properties, params = {}) {
   const transaction = normalizeTransaction(params.transaction);
   const city = (params.city || '').toLowerCase().trim();
@@ -82,186 +76,127 @@ export function filterProperties(properties, params = {}) {
   return sorted;
 }
 
-function buildReference(cityId) {
-  const prefix = CITY_PREFIX[cityId] || 'MAR';
-  const suffix = Math.floor(100 + Math.random() * 900);
-  return `REF-${prefix}-${suffix}`;
+function queryParams(params = {}) {
+  const query = {
+    transaction: params.transaction || undefined,
+    city: params.city || undefined,
+    district: params.district || undefined,
+    category: params.category || undefined,
+    minPrice: params.minPrice || undefined,
+    maxPrice: params.maxPrice || undefined,
+    bedrooms: params.bedrooms || undefined,
+    bathrooms: params.bathrooms || undefined,
+    minSurface: params.minSurface || undefined,
+    maxSurface: params.maxSurface || undefined,
+    furnished: params.furnished === true ? true : undefined,
+    parking: params.parking === true ? true : undefined,
+    amenities: Array.isArray(params.amenities) ? params.amenities.join(',') || undefined : params.amenities || undefined,
+    q: params.q || undefined,
+    sort: params.sort || 'recent',
+    page: params.page || 1,
+    perPage: params.perPage || 12,
+    featured: params.featured === true ? true : undefined,
+  };
+  Object.keys(query).forEach((key) => query[key] === undefined && delete query[key]);
+  return query;
 }
 
 export const propertyService = {
-  async getAll() {
-    return withDelay(getDb().properties);
+  async getAllAdmin() {
+    const { data } = await api.get('/admin/properties', { params: { perPage: 100 } });
+    return data.items;
   },
 
   async getPublished() {
-    const properties = getDb().properties.filter((property) => property.status === 'published');
-    return withDelay(properties.sort(byRecent));
+    const { data } = await api.get('/properties', { params: { perPage: 100, sort: 'recent' } });
+    return data.items;
   },
 
   async getFeatured(limit = 3) {
-    const properties = getDb().properties.filter(
-      (property) => property.status === 'published' && property.featured,
-    );
-    return withDelay(properties.slice(0, limit));
+    const { data } = await api.get('/properties', { params: { featured: true, perPage: limit } });
+    return data.items;
   },
 
   async getById(id) {
-    return withDelay(getDb().properties.find((property) => property.id === id) || null);
+    try {
+      const { data } = await api.get(`/properties/${id}`);
+      return data;
+    } catch (error) {
+      if (error.status === 404) return null;
+      throw error;
+    }
   },
 
-  async getByOwner(ownerId) {
-    const properties = getDb()
-      .properties.filter((property) => property.ownerId === ownerId)
-      .sort(byRecent);
-    return withDelay(properties);
+  async getByOwner() {
+    const { data } = await api.get('/owner/properties');
+    return data;
   },
 
   async search(params = {}) {
-    const publicOnly = params.publicOnly !== false;
-    const page = Math.max(1, Number(params.page) || 1);
-    const perPage = Math.max(1, Number(params.perPage) || 9);
-    const filtered = filterProperties(getDb().properties, { ...params, publicOnly });
-    const total = filtered.length;
-    const totalPages = Math.max(1, Math.ceil(total / perPage));
-    const safePage = Math.min(page, totalPages);
-    const items = filtered.slice((safePage - 1) * perPage, safePage * perPage);
-    return withDelay({ items, total, page: safePage, perPage, totalPages });
+    const endpoint = params.publicOnly === false ? '/admin/properties' : '/properties';
+    const { data } = await api.get(endpoint, { params: queryParams(params) });
+    return data;
   },
 
-  async create(payload, ownerId, status = 'draft') {
-    const db = getDb();
-    const now = new Date().toISOString().slice(0, 10);
-    const property = {
-      id: `p-${Date.now()}`,
-      reference: buildReference(payload.cityId),
-      views: 0,
-      verified: false,
-      featured: false,
-      rejectionReason: null,
-      adminMessage: null,
-      createdAt: now,
-      submittedAt: status === 'pending' ? now : null,
-      ...payload,
-      ownerId,
-      status,
-    };
-    db.properties.unshift(property);
-    saveDb(db);
-    return withDelay(property);
+  async create(payload, _ownerId, status = 'draft') {
+    const { data } = await api.post('/properties', payload, { params: { status } });
+    return data;
   },
 
   async update(id, patch) {
-    const db = getDb();
-    const index = db.properties.findIndex((property) => property.id === id);
-    if (index === -1) throw new Error('Bien introuvable');
-    db.properties[index] = {
-      ...db.properties[index],
-      ...patch,
-      updatedAt: new Date().toISOString().slice(0, 10),
-    };
-    saveDb(db);
-    return withDelay(db.properties[index]);
+    const { data } = await api.put(`/properties/${id}`, patch);
+    return data;
   },
 
   async remove(id) {
-    const db = getDb();
-    db.properties = db.properties.filter((property) => property.id !== id);
-    db.favorites = Object.fromEntries(
-      Object.entries(db.favorites).map(([userId, ids]) => [userId, ids.filter((propertyId) => propertyId !== id)]),
-    );
-    saveDb(db);
-    return withDelay({ id });
+    const { data } = await api.delete(`/properties/${id}`);
+    return { id, ...data };
   },
 
   async submit(id) {
-    const db = getDb();
-    const property = db.properties.find((item) => item.id === id);
-    if (!property) throw new Error('Bien introuvable');
-    property.status = 'pending';
-    property.submittedAt = new Date().toISOString().slice(0, 10);
-    property.rejectionReason = null;
-    property.adminMessage = null;
-    saveDb(db);
-    return withDelay(property);
+    const { data } = await api.post(`/properties/${id}/submit`);
+    return data;
   },
 
-  async approve(id) {
-    const db = getDb();
-    const property = db.properties.find((item) => item.id === id);
-    if (!property) throw new Error('Bien introuvable');
-    property.status = 'published';
-    property.publishedAt = new Date().toISOString().slice(0, 10);
-    property.verified = true;
-    property.rejectionReason = null;
-    property.adminMessage = null;
-    saveDb(db);
-    return withDelay(property);
+  async approve(id, note) {
+    const { data } = await api.post(`/admin/properties/${id}/approve`, { note: note || null });
+    return data;
   },
 
   async reject(id, reason) {
-    const db = getDb();
-    const property = db.properties.find((item) => item.id === id);
-    if (!property) throw new Error('Bien introuvable');
-    property.status = 'rejected';
-    property.rejectionReason = reason;
-    property.adminMessage = null;
-    saveDb(db);
-    return withDelay(property);
+    const { data } = await api.post(`/admin/properties/${id}/reject`, { reason });
+    return data;
   },
 
   async requestChanges(id, message) {
-    const db = getDb();
-    const property = db.properties.find((item) => item.id === id);
-    if (!property) throw new Error('Bien introuvable');
-    property.status = 'changes_requested';
-    property.adminMessage = message;
-    saveDb(db);
-    return withDelay(property);
+    const { data } = await api.post(`/admin/properties/${id}/request-changes`, { message });
+    return data;
   },
 
   async setStatus(id, status) {
-    return this.update(id, { status });
+    const { data } = await api.patch(`/properties/${id}/status`, { status });
+    return data;
   },
 
   async incrementViews(id) {
-    const db = getDb();
-    const property = db.properties.find((item) => item.id === id);
-    if (property) {
-      property.views = (property.views || 0) + 1;
-      saveDb(db);
-    }
-    return property || null;
+    const { data } = await api.post(`/properties/${id}/view`);
+    return data;
   },
 
-  async countByStatus(ownerId) {
-    const properties = getDb().properties.filter((property) => property.ownerId === ownerId);
-    return withDelay(
-      properties.reduce((acc, property) => {
-        acc[property.status] = (acc[property.status] || 0) + 1;
-        return acc;
-      }, {}),
-    );
+  async uploadImages(files) {
+    const formData = new FormData();
+    Array.from(files).forEach((file) => formData.append('files', file));
+    const { data } = await api.post('/uploads', formData);
+    return data.files.map((file) => file.url);
+  },
+
+  async countByStatus() {
+    const { data } = await api.get('/owner/stats');
+    return data;
   },
 
   async getAdminStats() {
-    const db = getDb();
-    const properties = db.properties;
-    return withDelay({
-      users: db.users.length,
-      owners: db.users.filter((user) => user.role === 'owner').length,
-      clients: db.users.filter((user) => user.role === 'client').length,
-      properties: properties.length,
-      published: properties.filter((property) => property.status === 'published').length,
-      pending: properties.filter((property) => property.status === 'pending').length,
-      rejected: properties.filter((property) => property.status === 'rejected').length,
-      inquiries: db.inquiries.length,
-      views: properties.reduce((sum, property) => sum + (property.views || 0), 0),
-    });
-  },
-
-  async getByIdSync(id) {
-    return clone(getDb().properties.find((property) => property.id === id) || null);
+    const { data } = await api.get('/admin/stats');
+    return data;
   },
 };
-
-export { updateDb };

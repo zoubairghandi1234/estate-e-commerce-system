@@ -3,9 +3,13 @@ import { useAuth } from '../context/AuthContext';
 import LoadingState from '../components/common/LoadingState';
 
 export default function ProtectedRoute({ allowedRoles = [] }) {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, initializing } = useAuth();
   const location = useLocation();
   const redirect = `${location.pathname}${location.search}`;
+
+  if (initializing) {
+    return <LoadingState />;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to={`/login?redirect=${encodeURIComponent(redirect)}`} replace />;
@@ -19,8 +23,11 @@ export default function ProtectedRoute({ allowedRoles = [] }) {
 }
 
 export function AuthGate({ children }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, initializing } = useAuth();
   const location = useLocation();
+  if (initializing) {
+    return <LoadingState />;
+  }
   if (!isAuthenticated) {
     return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
   }

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { CloudUpload, ImagePlus, Star, Trash2 } from 'lucide-react';
 import Modal from '../common/Modal';
-import { fileToOptimizedDataUrl } from '../../utils/image';
+import { propertyService } from '../../services/propertyService';
 
 const LIBRARY = [
   '/images/properties/apartment-racine.jpg',
@@ -38,11 +38,7 @@ export default function ImageUploader({ value = [], onChange, max = 10, error })
     setBusy(true);
     setLocalError('');
     try {
-      const urls = [];
-      for (const file of fileList) {
-        // Compress to keep the mock database lightweight while preserving quality.
-        urls.push(await fileToOptimizedDataUrl(file));
-      }
+      const urls = await propertyService.uploadImages(fileList);
       addImages(urls);
     } catch (nextError) {
       setLocalError(nextError.message);
@@ -87,10 +83,10 @@ export default function ImageUploader({ value = [], onChange, max = 10, error })
       >
         <CloudUpload size={30} className="text-primary" aria-hidden="true" />
         <p className="font-title text-title-md text-on-surface">
-          {busy ? 'Préparation des photos…' : 'Glissez vos photos ici ou cliquez pour importer'}
+          {busy ? 'Téléversement des photos…' : 'Glissez vos photos ici ou cliquez pour importer'}
         </p>
         <p className="font-body text-body-md text-on-surface-variant">
-          Format JPG ou PNG • {value.length}/{max} photos • La première photo est la couverture
+          Format JPG, PNG ou WebP • {value.length}/{max} photos • La première photo est la couverture
         </p>
         <button
           type="button"

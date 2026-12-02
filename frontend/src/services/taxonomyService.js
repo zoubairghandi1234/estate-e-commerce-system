@@ -1,80 +1,43 @@
-import { getDb, saveDb, withDelay } from './db';
-import { slugify } from '../utils/format';
+import api from './api';
 
 export const taxonomyService = {
   async getCategories() {
-    const db = getDb();
-    const categories = db.categories.map((category) => ({
-      ...category,
-      count: db.properties.filter(
-        (property) => property.category === category.id && property.status === 'published',
-      ).length,
-    }));
-    return withDelay(categories);
+    const { data } = await api.get('/categories');
+    return data;
   },
 
   async getCities() {
-    const db = getDb();
-    const cities = db.cities.map((city) => ({
-      ...city,
-      count: db.properties.filter(
-        (property) => property.cityId === city.id && property.status === 'published',
-      ).length,
-    }));
-    return withDelay(cities);
+    const { data } = await api.get('/cities');
+    return data;
   },
 
   async addCategory(payload) {
-    const db = getDb();
-    const id = slugify(payload.label);
-    if (db.categories.some((category) => category.id === id)) {
-      throw new Error('Cette catégorie existe déjà.');
-    }
-    const category = {
-      id,
+    const { data } = await api.post('/admin/categories', {
       label: payload.label,
-      plural: payload.plural || `${payload.label}s`,
-      icon: payload.icon || 'home',
-      description: payload.description || '',
-    };
-    db.categories.push(category);
-    saveDb(db);
-    return withDelay(category);
+      plural: payload.plural,
+      icon: payload.icon,
+      description: payload.description,
+    });
+    return data;
   },
 
   async removeCategory(id) {
-    const db = getDb();
-    db.categories = db.categories.filter((category) => category.id !== id);
-    saveDb(db);
-    return withDelay({ id });
+    const { data } = await api.delete(`/admin/categories/${encodeURIComponent(id)}`);
+    return { id, ...data };
   },
 
   async addCity(payload) {
-    const db = getDb();
-    const id = slugify(payload.name);
-    if (db.cities.some((city) => city.id === id)) {
-      throw new Error('Cette ville existe déjà.');
-    }
-    const city = {
-      id,
+    const { data } = await api.post('/admin/cities', {
       name: payload.name,
-      region: payload.region || 'Maroc',
-      image: payload.image || '/images/cities/casablanca.jpg',
-      listings: 0,
-      districts: (payload.districts || '')
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean),
-    };
-    db.cities.push(city);
-    saveDb(db);
-    return withDelay(city);
+      region: payload.region,
+      image: payload.image,
+      districts: payload.districts,
+    });
+    return data;
   },
 
   async removeCity(id) {
-    const db = getDb();
-    db.cities = db.cities.filter((city) => city.id !== id);
-    saveDb(db);
-    return withDelay({ id });
+    const { data } = await api.delete(`/admin/cities/${encodeURIComponent(id)}`);
+    return { id, ...data };
   },
 };

@@ -11,6 +11,18 @@ import { useAuth } from './AuthContext';
 
 const DataContext = createContext(null);
 
+function mergeProperties(primary, secondary) {
+  const seen = new Set();
+  const merged = [];
+  [...primary, ...secondary].forEach((property) => {
+    if (!seen.has(property.id)) {
+      seen.add(property.id);
+      merged.push(property);
+    }
+  });
+  return merged;
+}
+
 export function DataProvider({ children }) {
   const { user } = useAuth();
   const [properties, setProperties] = useState([]);
@@ -28,15 +40,25 @@ export function DataProvider({ children }) {
   const load = useCallback(async () => {
     setLoading(true);
     try {
+      const role = user?.role;
+      const propertiesPromise =
+        role === 'admin'
+          ? propertyService.getAllAdmin()
+          : role === 'owner'
+            ? Promise.all([propertyService.getByOwner(), propertyService.getPublished()]).then(([own, published]) =>
+                mergeProperties(own, published),
+              )
+            : propertyService.getPublished();
+
       const [nextProperties, nextInquiries, nextVisits, nextUsers, nextCategories, nextCities, nextReports] =
         await Promise.all([
-          propertyService.getAll(),
-          inquiryService.getAll(),
-          visitService.getAll(),
-          userService.list(),
+          propertiesPromise,
+          user ? inquiryService.getAll() : Promise.resolve([]),
+          user ? visitService.getAll() : Promise.resolve([]),
+          user ? userService.list() : Promise.resolve([]),
           taxonomyService.getCategories(),
           taxonomyService.getCities(),
-          reportService.list(),
+          role === 'admin' ? reportService.list() : Promise.resolve([]),
         ]);
       setProperties(nextProperties);
       setInquiries(nextInquiries);
@@ -45,11 +67,13 @@ export function DataProvider({ children }) {
       setCategories(nextCategories);
       setCities(nextCities);
       setReports(nextReports);
+    } catch (error) {
+      console.error('Chargement des données impossible :', error.message);
     } finally {
       setLoading(false);
       loadedOnce.current = true;
     }
-  }, []);
+  }, [user]);
 
   const loadUserCollections = useCallback(async () => {
     if (!user) {
@@ -57,12 +81,12 @@ export function DataProvider({ children }) {
       setRecentIds([]);
       return;
     }
-    const [ids, recents] = await Promise.all([
-      favoriteService.getIds(user.id),
-      recentService.getIds(user.id),
+    const [favorites, recents] = await Promise.allSettled([
+      favoriteService.getIds(),
+      recentService.getIds(),
     ]);
-    setFavoriteIds(ids);
-    setRecentIds(recents);
+    setFavoriteIds(favorites.status === 'fulfilled' ? favorites.value : []);
+    setRecentIds(recents.status === 'fulfilled' ? recents.value : []);
   }, [user]);
 
   useEffect(() => {
@@ -80,18 +104,24 @@ export function DataProvider({ children }) {
     });
   }, []);
 
-  const createProperty = useCallback(async (payload, status = 'draft') => {
-    if (!user) throw new Error('Vous devez être connecté.');
-    const property = await propertyService.create(payload, user.id, status);
-    setProperties((current) => [property, ...current]);
-    return property;
-  }, [user]);
+  const createProperty = useCallback(
+    async (payload, status = 'draft') => {
+      if (!user) throw new Error('Vous devez être connecté.');
+      const property = await propertyService.create(payload, user.id, status);
+      setProperties((current) => [property, ...current]);
+      return property;
+    },
+    [user],
+  );
 
-  const updateProperty = useCallback(async (id, patch) => {
-    const updated = await propertyService.update(id, patch);
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const updateProperty = useCallback(
+    async (id, patch) => {
+      const updated = await propertyService.update(id, patch);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
   const deleteProperty = useCallback(async (id) => {
     await propertyService.remove(id);
@@ -99,58 +129,82 @@ export function DataProvider({ children }) {
     setFavoriteIds((current) => current.filter((propertyId) => propertyId !== id));
   }, []);
 
-  const submitProperty = useCallback(async (id) => {
-    const updated = await propertyService.submit(id);
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const submitProperty = useCallback(
+    async (id) => {
+      const updated = await propertyService.submit(id);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
-  const approveProperty = useCallback(async (id) => {
-    const updated = await propertyService.approve(id);
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const approveProperty = useCallback(
+    async (id) => {
+      const updated = await propertyService.approve(id);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
-  const rejectProperty = useCallback(async (id, reason) => {
-    const updated = await propertyService.reject(id, reason);
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const rejectProperty = useCallback(
+    async (id, reason) => {
+      const updated = await propertyService.reject(id, reason);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
-  const requestPropertyChanges = useCallback(async (id, message) => {
-    const updated = await propertyService.requestChanges(id, message);
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const requestPropertyChanges = useCallback(
+    async (id, message) => {
+      const updated = await propertyService.requestChanges(id, message);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
-  const setPropertyStatus = useCallback(async (id, status) => {
-    const updated = await propertyService.update(id, { status });
-    replaceProperty(updated);
-    return updated;
-  }, [replaceProperty]);
+  const setPropertyStatus = useCallback(
+    async (id, status) => {
+      const updated = await propertyService.setStatus(id, status);
+      replaceProperty(updated);
+      return updated;
+    },
+    [replaceProperty],
+  );
 
-  const recordView = useCallback((propertyId) => {
-    if (!user) return;
-    recentService.record(user.id, propertyId);
-    setRecentIds((current) => [propertyId, ...current.filter((id) => id !== propertyId)].slice(0, 8));
-  }, [user]);
+  const recordView = useCallback(
+    (propertyId) => {
+      if (!user) return;
+      recentService.record(user.id, propertyId);
+      setRecentIds((current) => [propertyId, ...current.filter((id) => id !== propertyId)].slice(0, 8));
+    },
+    [user],
+  );
 
-  const toggleFavorite = useCallback(async (propertyId) => {
-    if (!user) return { favorited: false, requiresAuth: true };
-    const result = await favoriteService.toggle(user.id, propertyId);
-    setFavoriteIds(result.ids);
-    return result;
-  }, [user]);
+  const toggleFavorite = useCallback(
+    async (propertyId) => {
+      if (!user) return { favorited: false, requiresAuth: true };
+      const result = await favoriteService.toggle(user.id, propertyId);
+      setFavoriteIds(result.ids);
+      return result;
+    },
+    [user],
+  );
 
-  const removeFavorite = useCallback(async (propertyId) => {
-    if (!user) return;
-    const ids = await favoriteService.remove(user.id, propertyId);
-    setFavoriteIds(ids);
-  }, [user]);
+  const removeFavorite = useCallback(
+    async (propertyId) => {
+      if (!user) return;
+      const ids = await favoriteService.remove(user.id, propertyId);
+      setFavoriteIds(ids);
+    },
+    [user],
+  );
 
   const createInquiry = useCallback(async (payload) => {
     const inquiry = await inquiryService.create(payload);
-    setInquiries((current) => [inquiry, ...current]);
+    setInquiries((current) => [inquiry, ...current.filter((item) => item.id !== inquiry.id)]);
     return inquiry;
   }, []);
 
@@ -168,7 +222,7 @@ export function DataProvider({ children }) {
 
   const createVisit = useCallback(async (payload) => {
     const visit = await visitService.create(payload);
-    setVisits((current) => [visit, ...current]);
+    setVisits((current) => [visit, ...current.filter((item) => item.id !== visit.id)]);
     return visit;
   }, []);
 
@@ -192,35 +246,31 @@ export function DataProvider({ children }) {
 
   const setReportStatus = useCallback(async (id, status) => {
     const updated = await reportService.setStatus(id, status);
-    setReports((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, ...updated, property: item.property } : item,
-      ),
-    );
+    setReports((current) => current.map((item) => (item.id === id ? { ...item, ...updated, property: updated.property || item.property } : item)));
     return updated;
   }, []);
 
   const addCategory = useCallback(async (payload) => {
     const created = await taxonomyService.addCategory(payload);
-    const withCount = { ...created, count: 0 };
+    const withCount = { ...created, count: created.count || 0 };
     setCategories((current) => [...current, withCount]);
     return withCount;
   }, []);
 
-  const removeCategory = useCallback(async (id) => {
-    await taxonomyService.removeCategory(id);
-    setCategories((current) => current.filter((category) => category.id !== id));
+  const removeCategory = useCallback(async (identifier) => {
+    await taxonomyService.removeCategory(identifier);
+    setCategories((current) => current.filter((category) => category.id !== identifier));
   }, []);
 
   const addCity = useCallback(async (payload) => {
     const created = await taxonomyService.addCity(payload);
-    setCities((current) => [...current, { ...created, count: 0 }]);
+    setCities((current) => [...current, { ...created, count: created.count || 0 }]);
     return created;
   }, []);
 
-  const removeCity = useCallback(async (id) => {
-    await taxonomyService.removeCity(id);
-    setCities((current) => current.filter((city) => city.id !== id));
+  const removeCity = useCallback(async (identifier) => {
+    await taxonomyService.removeCity(identifier);
+    setCities((current) => current.filter((city) => city.id !== identifier));
   }, []);
 
   const getUser = useCallback((id) => users.find((item) => item.id === id) || null, [users]);

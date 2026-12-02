@@ -1,13 +1,12 @@
-import { getDb, saveDb, withDelay } from './db';
+import api from './api';
 
 export const settingsService = {
   async get() {
-    return withDelay(getDb().settings);
+    const { data } = await api.get('/settings');
+    return data;
   },
   async update(patch) {
-    const db = getDb();
-    db.settings = { ...db.settings, ...patch };
-    saveDb(db);
-    return withDelay(db.settings);
+    const { data } = await api.put('/admin/settings', patch);
+    return data;
   },
 };

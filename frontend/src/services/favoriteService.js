@@ -1,36 +1,37 @@
-import { getDb, saveDb, withDelay } from './db';
+import api from './api';
+
+async function ids() {
+  const { data } = await api.get('/favorites');
+  return data.ids;
+}
 
 export const favoriteService = {
-  async getIds(userId) {
-    return withDelay(getDb().favorites[userId] || []);
+  async getIds() {
+    const { data } = await api.get('/favorites');
+    return data.ids;
   },
 
-  async getAllForUser(userId) {
-    const db = getDb();
-    const ids = db.favorites[userId] || [];
-    const items = db.properties.filter((property) => ids.includes(property.id));
-    return withDelay(items);
+  async getAllForUser() {
+    const { data } = await api.get('/favorites');
+    return data.items;
   },
 
-  async toggle(userId, propertyId) {
-    const db = getDb();
-    const current = db.favorites[userId] || [];
-    const exists = current.includes(propertyId);
-    db.favorites[userId] = exists
-      ? current.filter((id) => id !== propertyId)
-      : [...current, propertyId];
-    saveDb(db);
-    return withDelay({ favorited: !exists, ids: db.favorites[userId] });
+  async toggle(_userId, propertyId) {
+    const current = await ids();
+    if (current.includes(propertyId)) {
+      const { data } = await api.delete(`/favorites/${propertyId}`);
+      return data;
+    }
+    const { data } = await api.post(`/favorites/${propertyId}`);
+    return data;
   },
 
-  async remove(userId, propertyId) {
-    const db = getDb();
-    db.favorites[userId] = (db.favorites[userId] || []).filter((id) => id !== propertyId);
-    saveDb(db);
-    return withDelay(db.favorites[userId]);
+  async remove(_userId, propertyId) {
+    const { data } = await api.delete(`/favorites/${propertyId}`);
+    return data.ids;
   },
 
-  async count(userId) {
-    return withDelay((getDb().favorites[userId] || []).length);
+  async count() {
+    return (await ids()).length;
   },
 };

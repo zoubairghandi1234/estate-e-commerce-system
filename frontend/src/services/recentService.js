@@ -1,15 +1,12 @@
-import { getDb, saveDb, withDelay } from './db';
+import api from './api';
 
 export const recentService = {
-  async getIds(userId) {
-    return withDelay(getDb().recentViews[userId] || []);
+  async getIds() {
+    const { data } = await api.get('/recent-views');
+    return data;
   },
 
-  record(userId, propertyId) {
-    if (!userId) return;
-    const db = getDb();
-    const current = db.recentViews[userId] || [];
-    db.recentViews[userId] = [propertyId, ...current.filter((id) => id !== propertyId)].slice(0, 8);
-    saveDb(db);
+  record(_userId, propertyId) {
+    api.post(`/recent-views/${propertyId}`).catch(() => {});
   },
 };

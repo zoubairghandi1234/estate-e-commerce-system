@@ -97,6 +97,14 @@ export const CITIES = [
     listings: 620,
     districts: ['Centre', 'Plage', 'Al Alia'],
   },
+  {
+    id: 'essaouira',
+    name: 'Essaouira',
+    region: 'Marrakech-Safi',
+    image: '/images/cities/casablanca.jpg',
+    listings: 310,
+    districts: ['Médina', 'Plage', 'Diabat'],
+  },
 ];
 
 export const AMENITIES = [
@@ -158,6 +166,6 @@ export const SORT_OPTIONS = [
 
 export const PAGE_SIZE = 9;
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 export const LANGUAGE_OPTIONS = ['FR', 'AR', 'EN'];

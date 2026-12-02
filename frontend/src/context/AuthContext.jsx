@@ -1,11 +1,27 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { authService } from '../services/authService';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => authService.getSession());
+  const [user, setUser] = useState(null);
+  const [initializing, setInitializing] = useState(true);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    authService.getSession().then((session) => {
+      if (cancelled) return;
+      setUser(session);
+      setInitializing(false);
+    });
+    const onExpired = () => setUser(null);
+    window.addEventListener('marocimmo:session-expired', onExpired);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('marocimmo:session-expired', onExpired);
+    };
+  }, []);
 
   const login = useCallback(async (email, password) => {
     setLoading(true);
@@ -29,17 +45,20 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    authService.logout();
+  const logout = useCallback(async () => {
+    await authService.logout();
     setUser(null);
   }, []);
 
-  const updateProfile = useCallback(async (patch) => {
-    if (!user) return null;
-    const updated = await authService.updateProfile(user.id, patch);
-    setUser(updated);
-    return updated;
-  }, [user]);
+  const updateProfile = useCallback(
+    async (patch) => {
+      if (!user) return null;
+      const updated = await authService.updateProfile(user.id, patch);
+      setUser(updated);
+      return updated;
+    },
+    [user],
+  );
 
   const changePassword = useCallback(
     async (currentPassword, nextPassword) => {
@@ -53,6 +72,7 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       loading,
+      initializing,
       login,
       register,
       logout,
@@ -63,7 +83,7 @@ export function AuthProvider({ children }) {
       homePath:
         user?.role === 'admin' ? '/admin' : user?.role === 'owner' ? '/owner' : user?.role === 'client' ? '/client' : '/',
     }),
-    [user, loading, login, register, logout, updateProfile, changePassword],
+    [user, loading, initializing, login, register, logout, updateProfile, changePassword],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

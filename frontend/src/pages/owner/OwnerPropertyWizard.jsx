@@ -190,7 +190,11 @@ export default function OwnerPropertyWizard() {
     return true;
   };
 
-  const next = async () => {
+  const next = async (event) => {
+    // The footer swaps this button for the submit button on the final step.
+    // React reuses the DOM node, so without preventDefault the browser submits
+    // the form as the default action of the same click.
+    event?.preventDefault();
     if (step === STEPS.length - 1) return;
     if (!(await validateStep())) return;
     const nextIndex = Math.min(step + 1, STEPS.length - 1);
@@ -699,11 +703,11 @@ export default function OwnerPropertyWizard() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {step < STEPS.length - 1 ? (
-              <button type="button" onClick={next} className="btn-primary">
+              <button key="wizard-next" type="button" onClick={next} className="btn-primary">
                 Continuer <ArrowRight size={17} aria-hidden="true" />
               </button>
             ) : (
-              <button type="submit" disabled={submitting} className="btn-primary disabled:opacity-60">
+              <button key="wizard-submit" type="submit" disabled={submitting} className="btn-primary disabled:opacity-60">
                 <Send size={16} aria-hidden="true" /> {submitting ? 'Envoi…' : 'Soumettre pour validation'}
               </button>
             )}
